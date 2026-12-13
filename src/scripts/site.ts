@@ -13,15 +13,17 @@ class Seq {
 }
 
 // Cache path lengths once for draw-on effects.
-$$<SVGPathElement>('.seam path, .sig path, .knot path, symbol path.mark-path').forEach(p => {
+$$<SVGPathElement>('.seam path, .sig path').forEach(p => {
   try { p.style.setProperty('--len', String(Math.ceil(p.getTotalLength()) || 200)); } catch { /* hidden */ }
 });
-// symbol paths are not rendered directly; give the mark a fixed length.
-document.querySelectorAll<SVGPathElement>('.mark-path').forEach(p => p.style.setProperty('--len', '190'));
 
-// Loader → hero reveal.
+/** Living logo: idle | listening | thinking | speaking | working | completed. */
+const lm = (id: string, state: string) => { const el = document.getElementById(id); if (el) el.dataset.state = state; };
+
+// Splash (first visit per session only) → hero reveal. The page is never blocked.
+const intro = html.classList.contains('intro') && !rm;
 const reveal = () => { html.classList.add('loaded'); $('#top').classList.add('ready'); };
-if (rm) reveal(); else setTimeout(reveal, 650);
+if (intro) setTimeout(reveal, 1050); else reveal();
 
 // Hero decoration: sparse static kolam fragment, built once.
 {
@@ -100,8 +102,14 @@ const wio = new IntersectionObserver(es => es.forEach(e => {
 waves.forEach(w => wio.observe(w.el));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wStart(); });
 
-// Hero chat.
-$$('#chat > *').forEach((m, i) => setTimeout(() => m.classList.add('in'), rm ? 0 : 900 + i * 850));
+// Hero chat, with the living logo following the conversation.
+{
+  const d0 = rm ? 0 : intro ? 1300 : 400, st = $('#heroState');
+  const states: Array<[string, string]> = [['listening', 'Listening'], ['thinking', 'Routing'], ['working', 'Crew working'], ['completed', 'Done']];
+  $$('#chat > *').forEach((m, i) => setTimeout(() => {
+    m.classList.add('in'); const [s, l] = states[i]; lm('heroMark', s); st.textContent = l;
+  }, rm ? 0 : d0 + i * 850));
+}
 
 // One-shot reveals.
 const rio = new IntersectionObserver(es => es.forEach(e => {
@@ -147,34 +155,35 @@ stepsEl.addEventListener('keydown', e => {
   let typing = 0;
   const say = (cls: string, text: string, speaker: 'you' | 'tz') => {
     const m = document.createElement('div'); m.className = `msg ${cls}`; trans.appendChild(m);
-    who.textContent = speaker === 'you' ? 'You are speaking' : 'Thozha is speaking';
+    who.textContent = speaker === 'you' ? 'You are speaking' : 'Kural is speaking';
+    lm('vMark', speaker === 'you' ? 'listening' : 'speaking');
     vWaveEl.classList.toggle('user', speaker === 'you'); vw.target = 1;
     let n = 0; clearInterval(typing);
-    typing = window.setInterval(() => { n += 2; m.textContent = text.slice(0, n); if (n >= text.length) { clearInterval(typing); vw.target = .15; } }, rm ? 1 : 28);
+    typing = window.setInterval(() => { n += 2; m.textContent = text.slice(0, n); if (n >= text.length) { clearInterval(typing); vw.target = .15; if (speaker === 'you') lm('vMark', 'thinking'); } }, rm ? 1 : 28);
     if (rm) { m.textContent = text; }
     return m;
   };
-  const reset = () => { S.clear(); clearInterval(typing); trans.innerHTML = ''; who.textContent = 'Idle'; vw.target = 0; cut.disabled = true; play.disabled = false; };
+  const reset = () => { S.clear(); clearInterval(typing); trans.innerHTML = ''; who.textContent = 'Idle'; lm('vMark', 'idle'); vw.target = 0; cut.disabled = true; play.disabled = false; };
   let tzLine: HTMLElement | null = null;
   play.addEventListener('click', () => {
     reset(); play.disabled = true;
     S.at(100, () => say('you', 'Can you move my 3 o\'clock to tomorrow and let Ravi know?', 'you'));
     S.at(2300, () => { tzLine = say('tz', 'Sure. Tomorrow at 3 is free, so I\'ll move it there and send Ravi a short note saying the meeting has moved to', 'tz'); cut.disabled = false; });
-    S.at(7600, () => { cut.disabled = true; play.disabled = false; who.textContent = 'Done'; vw.target = 0; });
+    S.at(7600, () => { cut.disabled = true; play.disabled = false; who.textContent = 'Done'; lm('vMark', 'completed'); vw.target = 0; });
   });
   cut.addEventListener('click', () => {
     S.clear(); clearInterval(typing); cut.disabled = true;
-    tzLine?.classList.add('cut'); vw.target = 0; who.textContent = 'Stopped. Listening';
+    tzLine?.classList.add('cut'); vw.target = 0; who.textContent = 'Stopped. Listening'; lm('vMark', 'listening');
     S.at(500, () => say('you', 'Actually, make it 4.', 'you'));
     S.at(1900, () => say('tz', 'Got it. 4 o\'clock tomorrow, and Ravi will hear about it.', 'tz'));
-    S.at(4600, () => { play.disabled = false; who.textContent = 'Done'; vw.target = 0; });
+    S.at(4600, () => { play.disabled = false; who.textContent = 'Done'; lm('vMark', 'completed'); vw.target = 0; });
   });
   $('#voices').addEventListener('click', e => {
     const b = (e.target as HTMLElement).closest('button'); if (!b) return;
     $$('button', $('#voices')).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     name.textContent = b.textContent || '';
-    vWaveEl.classList.remove('user'); vw.target = 1; who.textContent = `${b.textContent} preview`;
-    S.at(1400, () => { vw.target = 0; who.textContent = 'Idle'; });
+    vWaveEl.classList.remove('user'); vw.target = 1; who.textContent = `${b.textContent} preview`; lm('vMark', 'speaking');
+    S.at(1400, () => { vw.target = 0; who.textContent = 'Idle'; lm('vMark', 'idle'); });
   });
   enter[0] = () => { if (!trans.children.length) play.click(); };
 }
@@ -216,6 +225,7 @@ stepsEl.addEventListener('keydown', e => {
   };
   const run = () => {
     S.clear(); side.innerHTML = ''; start.disabled = true; steer.disabled = cancel.disabled = false;
+    lm('aMark', 'thinking'); $('#aState').textContent = 'Planning'; S.at(700, () => { lm('aMark', 'working'); $('#aState').textContent = 'Crew working'; });
     L.forEach(l => { l.classList.remove('done', 'cancelled'); set(l, 0, 0, 'queued'); });
     timing.forEach(([at, dur], i) => {
       S.at(at + 40, () => set(L[i], 1, dur, 'working'));
@@ -224,18 +234,18 @@ stepsEl.addEventListener('keydown', e => {
     S.at(1500, () => msg('you', 'While that runs, what\'s the weather tomorrow?'));
     S.at(2300, () => msg('tz', 'Light rain in the morning, clear by noon. The fix is still going.'));
   };
-  const finish = () => { steer.disabled = cancel.disabled = true; start.disabled = false; start.textContent = 'Run again'; msg('tz', 'All done. Tests pass. Want me to push it?'); };
+  const finish = () => { lm('aMark', 'completed'); $('#aState').textContent = 'Crew done'; steer.disabled = cancel.disabled = true; start.disabled = false; start.textContent = 'Run again'; msg('tz', 'All done. Tests pass. Want me to push it?'); };
   start.addEventListener('click', run);
   steer.addEventListener('click', () => { steer.disabled = true; msg('you', 'Keep the old function name.'); S.at(600, () => msg('tz', 'Noted. The coder will keep parseDate as it is.')); });
   cancel.addEventListener('click', () => {
     S.clear(); steer.disabled = cancel.disabled = true; start.disabled = false; start.textContent = 'Start again';
     L.forEach(l => { if (!l.classList.contains('done')) { const i = $('i', l); const m = getComputedStyle(i).transform; i.style.transition = 'none'; i.style.transform = m === 'none' ? 'scaleX(0)' : m; l.classList.add('cancelled'); $('.mono', l).textContent = 'cancelled'; } });
-    msg('tz', 'Stopped everything. Nothing was changed.');
+    msg('tz', 'Stopped everything. Nothing was changed.'); lm('aMark', 'idle'); $('#aState').textContent = 'Crew stopped';
   });
   enter[2] = () => { if (start.textContent === 'Start the job') run(); };
 }
 
-/* 04 HeyClicky desktop */
+/* 04 Thozha Pilot desktop, Nizhal cursor, Vizhi read-back */
 {
   const S = seqs[3], viz = $('#deskviz'), scr = $('#scr'), ghost = $('#ghost'), log = $('#alog'), calc = $('#calc');
   const keys = $('#keys'), dockCalc = $('#dockCalc'), appName = $('#dApp'), ask = $('#dAsk');
@@ -256,7 +266,7 @@ stepsEl.addEventListener('keydown', e => {
     ghost.style.transition = 'none'; ghost.style.transform = `translate(${viz.clientWidth * .5}px,${viz.clientHeight * .55}px)`;
     void ghost.offsetWidth; ghost.style.transition = '';
     const result = a * b;
-    let t = 250;
+    let t = 250; lm('dMark', 'working');
     step(`heard: "${a} × ${b}"`);
     S.at(t, () => move(dockCalc));
     t += 700; S.at(t, () => { click(dockCalc); dockCalc.classList.add('bounce', 'open'); step('open Calculator'); });
@@ -275,11 +285,11 @@ stepsEl.addEventListener('keydown', e => {
     t += 1100; S.at(t, () => { move(scr); });
     t += 600; S.at(t, () => {
       const read = +(scr.textContent || '').replace(/,/g, '');
-      step(`read screen → ${scr.textContent}`);
+      step(`Vizhi reads → ${scr.textContent}`); lm('dMark', 'thinking');
       S.at(500, () => {
         const ok = read === result;
         step(ok ? `verified: ${a} × ${b} = ${result.toLocaleString('en-US')}` : 'mismatch, retrying', ok ? 'ok' : 'on');
-        step(`said: "${result.toLocaleString('en-US')}"`);
+        step(`said: "${result.toLocaleString('en-US')}"`); lm('dMark', ok ? 'completed' : 'working');
         runBtn.disabled = false; runBtn.textContent = 'Run again';
       });
     });
@@ -310,9 +320,9 @@ stepsEl.addEventListener('keydown', e => {
 {
   const S = seqs[5], lines = $$('#term div'), deliver = $('#deliver');
   const run = () => {
-    S.clear(); lines.forEach(l => l.classList.remove('on')); deliver.classList.add('wait');
+    S.clear(); lines.forEach(l => l.classList.remove('on')); deliver.classList.add('wait'); lm('vfMark', 'idle');
     lines.forEach((l, i) => S.at(150 + i * 520, () => l.classList.add('on')));
-    S.at(150 + lines.length * 520 + 200, () => deliver.classList.remove('wait'));
+    S.at(150 + lines.length * 520 + 200, () => { deliver.classList.remove('wait'); lm('vfMark', 'completed'); });
   };
   $('#tRun').addEventListener('click', run);
   enter[5] = run;
@@ -404,13 +414,13 @@ stepsEl.addEventListener('keydown', e => {
   });
 
   const finishObserve = () => {
-    clearInterval(clock); desk.classList.remove('recording'); tag.textContent = 'You';
-    S.at(400, () => { buildWf(); phase(2); });
+    clearInterval(clock); desk.classList.remove('recording'); tag.textContent = 'You'; lm('tMark', 'thinking');
+    S.at(400, () => { buildWf(); phase(2); lm('tMark', 'completed'); });
   };
   consent.addEventListener('change', () => { startBtn.disabled = !consent.checked; });
   startBtn.addEventListener('click', () => {
     S.clear(); observed.length = 0; events.innerHTML = ''; secs = 0; stopped = false; time.textContent = '00:00';
-    desk.classList.add('recording'); tag.textContent = 'You · observed'; phase(1);
+    desk.classList.add('recording'); tag.textContent = 'You · observed'; phase(1); lm('tMark', 'listening');
     clearInterval(clock); clock = window.setInterval(() => { secs++; time.textContent = `00:${String(secs).padStart(2, '0')}`; }, 1000);
     perform(true, () => { if (!stopped) finishObserve(); });
   });

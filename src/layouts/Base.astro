@@ -21,7 +21,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('tz-intro')){sessionStorage.setItem('tz-intro','1');d.classList.add('intro')}}catch(e){}})(document.documentElement)</script>
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>

@@ -1,0 +1,15 @@
+---
+/**
+ * Thozha T.Dot mark. Inline SVG so the living-logo states can animate the dot.
+ * States: idle | listening | thinking | speaking | working | completed
+ */
+interface Props { state?: string; class?: string; id?: string; label?: string }
+const { state = 'idle', class: cls = '', id, label } = Astro.props;
+---
+<svg class={`lm ${cls}`} id={id} viewBox="0 0 40 40" data-lm data-state={state}
+  role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  <rect x="4" y="8" width="21.5" height="7.5" rx="3.75" fill="currentColor"/>
+  <rect x="11" y="8" width="7.5" height="25" rx="3.75" fill="currentColor"/>
+  <g class="lm-d"><circle class="lm-dot" cx="32" cy="11.75" r="4.25"/></g>
+  <g class="lm-w"><rect x="27.9" y="9.5" width="2.1" height="4.5" rx="1.05"/><rect x="31" y="7.5" width="2.1" height="8.5" rx="1.05"/><rect x="34.1" y="9.5" width="2.1" height="4.5" rx="1.05"/></g>
+</svg>
