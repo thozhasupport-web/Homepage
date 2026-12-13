@@ -1,0 +1,380 @@
+---
+import Base from '../layouts/Base.astro';
+
+const calcKeys = ['AC','±','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','='];
+const keyClass = (k: string) =>
+  (['÷','×','−','+','='].includes(k) ? 'op' : ['AC','±','%'].includes(k) ? 'fn' : '') + (k === '0' ? ' z' : '');
+const voices = ['Aoede', 'Puck', 'Charon', 'Kore', 'Fenrir'];
+---
+<Base
+  title="Thozha · One request. An entire intelligence at work."
+  description="Thozha is a personal voice assistant. Ask once, and it plans the work, brings in specialist agents, uses your desktop where needed, asks before anything risky, and checks the result."
+>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="mark" viewBox="0 0 40 40">
+        <path class="mark-path" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+          d="M20 20 C24 14 25 6 30 6 C35 6 34 15 26 18 C34 21 35 30 30 34 C25 34 24 26 20 20 C16 26 15 34 10 34 C5 30 6 21 14 18 C6 15 5 6 10 6 C15 6 16 14 20 20Z"/>
+        <circle cx="28" cy="12" r="1.8" fill="currentColor"/><circle cx="28" cy="28" r="1.8" fill="currentColor"/>
+        <circle cx="12" cy="28" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="#3A47A0"/>
+      </symbol>
+      <!-- dock icons -->
+      <symbol id="i-finder" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#5B8DEF"/><path d="M20 0h11a9 9 0 0 1 9 9v22a9 9 0 0 1-9 9H20z" fill="#E9EEF7"/><path d="M21 0c-3 8-4 14-3 22h3c-1 5 0 11 1 18" fill="none" stroke="#1F2A44" stroke-width="1.4"/><circle cx="12" cy="15" r="1.6" fill="#1F2A44"/><circle cx="28" cy="15" r="1.6" fill="#1F2A44"/><path d="M10 27c6 4 14 4 20 0" fill="none" stroke="#1F2A44" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-calc" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#2A2B30"/><rect x="7" y="7" width="26" height="8" rx="2" fill="#4A4C53"/><g fill="#8A8D95"><circle cx="11" cy="22" r="3"/><circle cx="20" cy="22" r="3"/><circle cx="11" cy="30" r="3"/><circle cx="20" cy="30" r="3"/></g><circle cx="29" cy="22" r="3" fill="#4F5DB8"/><circle cx="29" cy="30" r="3" fill="#4F5DB8"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#3E8EF7"/><rect x="7" y="11" width="26" height="18" rx="3" fill="#fff"/><path d="M8 13l12 9 12-9" fill="none" stroke="#3E8EF7" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-notes" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#FBFAF4"/><rect width="40" height="11" rx="9" fill="#F2C94C"/><rect y="6" width="40" height="5" fill="#F2C94C"/><g stroke="#D7D3C4" stroke-width="1.2"><path d="M7 19h26M7 25h26M7 31h18"/></g></symbol>
+      <symbol id="i-tz" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#14161B"/><g transform="translate(6 6) scale(.7)"><path fill="none" stroke="#F3F2EF" stroke-width="2.6" stroke-linecap="round" d="M20 20 C24 14 25 6 30 6 C35 6 34 15 26 18 C34 21 35 30 30 34 C25 34 24 26 20 20 C16 26 15 34 10 34 C5 30 6 21 14 18 C6 15 5 6 10 6 C15 6 16 14 20 20Z"/><circle cx="12" cy="12" r="2.2" fill="#8E9BE0"/></g></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 6.5A1.5 1.5 0 0 1 3.5 5H9l2 2h9.5A1.5 1.5 0 0 1 22 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5z" fill="#6FA8F5"/></symbol>
+      <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6z" fill="#fff" stroke="#C9CAD0"/><path d="M14 2v5h5" fill="#EDEDF0" stroke="#C9CAD0"/><rect x="7.5" y="13" width="9" height="5" rx="1" fill="#D9534F"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 2l15 9-7 1.5L8.5 20z" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+      <pattern id="wallk" width="56" height="56" patternUnits="userSpaceOnUse"><circle cx="28" cy="28" r="1.3" fill="currentColor"/><path d="M28 14 Q42 14 42 28 Q42 42 28 42 Q14 42 14 28 Q14 14 28 14Z" fill="none" stroke="currentColor" stroke-width=".7"/></pattern>
+    </defs>
+  </svg>
+
+  <div class="loader" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#mark"/></svg></div>
+
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Thozha, back to top"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>Thozha</a>
+      <nav aria-label="Primary"><ul>
+        <li><a href="#journey">How it works</a></li>
+        <li><a href="#teach">Teach Mode</a></li>
+        <li><a href="#caps">Capabilities</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+      </ul></nav>
+      <a class="btn sm" href="#journey">Try the demos</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-deco" aria-hidden="true"><svg viewBox="0 0 200 200" id="deco"><g fill="none" stroke="currentColor" stroke-width=".6"></g></svg></div>
+      <div class="wrap">
+        <div>
+          <p class="eyebrow mono"><span class="ta" lang="ta">தோழா</span><i></i>Personal voice assistant</p>
+          <h1><span class="line"><span>One request.</span></span><span class="line"><span class="soft">An entire</span></span><span class="line"><span>intelligence at work.</span></span></h1>
+          <p class="lede">Say what you need. Thozha works out the plan, brings in the right model and the right specialists, and checks the result before it tells you it's done.</p>
+          <div class="cta">
+            <a class="btn" href="#journey">Follow one request <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn ghost" href="#privacy">How it handles your data</a>
+          </div>
+          <div class="meta mono"><span><b>Gemini Live</b>Conversation</span><span><b>GPT / Codex</b>Deep work</span><span><b>Android</b>Approvals</span></div>
+        </div>
+        <div class="stage">
+          <div class="app" id="app" role="img" aria-label="Illustrative chat: you ask Thozha to fix a failing test, it routes the job to Codex, plans with three agents and reports back once the suite passes.">
+            <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">Thozha · Listening</span></div>
+            <div class="chat" id="chat" aria-hidden="true">
+              <div class="msg you">Find the failing test in my project, fix it, and tell me when it passes.</div>
+              <div class="route mono">Routed to <em>Codex</em> · plan · 3 agents</div>
+              <div class="msg tz">On it. Keep talking if you like. I'll check the fix before I come back to you.</div>
+              <div class="msg tz">Done. parseDate was off by one at month end. The suite passes again and the verifier re-ran it.</div>
+            </div>
+            <div class="voice" aria-hidden="true"><span class="orb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><div class="wave" data-wave="28"></div><span class="mono">Aoede</span></div>
+          </div>
+          <span class="label-sim mono">Illustrative simulation</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="seam" data-seam aria-hidden="true"><svg viewBox="0 0 520 40"><path d="M0 20 H200 C215 20 220 6 232 6 C244 6 248 34 260 34 C272 34 276 6 288 6 C300 6 305 20 320 20 H520"/><circle cx="246" cy="20" r="2"/><circle cx="274" cy="20" r="2"/></svg></div>
+
+    <section id="journey" class="wrap">
+      <div class="head">
+        <h2 data-r>Follow one request from your voice to a checked result.</h2>
+        <p data-r>Each stage is a small simulation that runs in your browser. Click around. None of it talks to the real assistant.</p>
+      </div>
+      <div class="journey">
+        <ul class="steps" role="tablist" aria-label="Stages of a request" id="steps"></ul>
+        <div class="panel" id="panel">
+
+          <div class="pane" data-step="Voice" role="tabpanel">
+            <div class="copy">
+              <span class="mono">01 · Conversation</span>
+              <h3>Talk the way you'd talk to a friend.</h3>
+              <p>Live voice runs on Gemini Live. You don't need wake words between sentences, and you can cut in whenever you like. Thozha stops mid-sentence and listens.</p>
+              <div class="ctl"><button class="btn sm" id="vPlay">Play conversation</button><button class="btn sm ghost" id="vCut" disabled>Interrupt</button></div>
+              <p class="vnote" style="margin-top:16px">Voice</p>
+              <div class="chipbar" id="voices" role="group" aria-label="Choose a voice">
+                {voices.map((v, i) => <button class="chip" aria-pressed={i === 0 ? 'true' : 'false'}>{v}</button>)}
+              </div>
+              <span class="sim mono">Illustrative simulation · no audio</span>
+            </div>
+            <div class="viz">
+              <div class="vz-voice">
+                <div class="vtrans" id="vTrans" aria-live="polite"></div>
+                <div>
+                  <div class="vwho mono"><span id="vWho">Idle</span><b id="vName">Aoede</b></div>
+                  <div class="wave vwave" data-wave="40" id="vWave"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane" data-step="Routing" role="tabpanel">
+            <div class="copy">
+              <span class="mono">02 · Model routing</span>
+              <h3>The right model for each job.</h3>
+              <p>Quick back-and-forth stays on Gemini Live. Code and long reasoning go to GPT and Codex. Pick a request and watch where it goes.</p>
+              <p id="rtWhy" class="vnote" style="margin-top:12px" aria-live="polite"></p>
+              <span class="sim mono">Interactive mock</span>
+            </div>
+            <div class="viz rt">
+              <svg viewBox="0 0 360 220" id="rt" aria-hidden="true">
+                <path class="wire" id="w0" d="M74 110 C140 110 150 50 220 50"/><path class="wire" id="w1" d="M74 110 H220"/><path class="wire" id="w2" d="M74 110 C140 110 150 170 220 170"/>
+                <g class="node hot"><rect x="10" y="88" width="64" height="44" rx="10"/><text x="21" y="108">Request</text><text class="sub" x="21" y="122">intent</text></g>
+                <g class="node" data-n="0"><rect x="220" y="28" width="128" height="44" rx="10"/><text x="232" y="48">Gemini Live</text><text class="sub" x="232" y="62">voice · realtime</text></g>
+                <g class="node" data-n="1"><rect x="220" y="88" width="128" height="44" rx="10"/><text x="232" y="108">GPT / Codex</text><text class="sub" x="232" y="122">code · reasoning</text></g>
+                <g class="node" data-n="2"><rect x="220" y="148" width="128" height="44" rx="10"/><text x="232" y="168">Local model</text><text class="sub" x="232" y="182">on-device</text></g>
+                <circle class="pulse" r="4" id="rtDot"><animateMotion dur="1.4s" repeatCount="indefinite" id="rtMotion"><mpath href="#w1"/></animateMotion></circle>
+              </svg>
+              <div class="chipbar" id="rtc" role="group" aria-label="Pick a request">
+                <button class="chip" aria-pressed="false" data-k="0">"What's on my calendar?"</button>
+                <button class="chip" aria-pressed="true" data-k="1">"Fix this failing test"</button>
+                <button class="chip" aria-pressed="false" data-k="2">"Summarise this offline"</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane" data-step="Agents" role="tabpanel">
+            <div class="copy">
+              <span class="mono">03 · Planning and agents</span>
+              <h3>A plan first, then a small team.</h3>
+              <p>Bigger jobs get broken into steps and handed to specialists. They work in the background, so the conversation never has to wait. You can steer the work or cancel it.</p>
+              <div class="ctl"><button class="btn sm" id="aStart">Start the job</button><button class="btn sm ghost" id="aSteer" disabled>Steer</button><button class="btn sm ghost" id="aCancel" disabled>Cancel</button></div>
+              <span class="sim mono">Illustrative simulation</span>
+            </div>
+            <div class="viz">
+              <div class="vz-agents">
+                <div id="lanes"></div>
+                <div class="side" id="aSide" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane" data-step="Desktop" role="tabpanel">
+            <div class="copy">
+              <span class="mono">04 · HeyClicky</span>
+              <h3>It uses your desktop where you can see it.</h3>
+              <p>A ghost cursor shows every move. Here it opens Calculator, does the sum, then reads the screen and checks the answer before saying it out loud.</p>
+              <p class="vnote" style="margin-top:12px" id="dAsk">Ask: "What's 128 times 7?"</p>
+              <div class="ctl"><button class="btn sm" id="dRun">Run it</button><button class="btn sm ghost" id="dNew">Another sum</button></div>
+              <span class="sim mono">Illustrative simulation</span>
+            </div>
+            <div class="viz vz-desk" id="deskviz">
+              <div class="desk" aria-hidden="true"><svg class="wall"><rect width="100%" height="100%" fill="url(#wallk)"/></svg></div>
+              <div class="menubar" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#mark"/></svg><span id="dApp">Finder</span><span>File</span><span>Edit</span><span class="r" id="dClock">9:41</span></div>
+              <div class="win calc closed" id="calc" aria-label="Calculator">
+                <div class="tl" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="scr" id="scr" aria-live="polite">0</div>
+                <div class="keys" id="keys" aria-hidden="true">{calcKeys.map(k => <span class={keyClass(k)} data-k={k}>{k}</span>)}</div>
+              </div>
+              <div class="win tzwin" aria-label="Thozha action log">
+                <header><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>Thozha · actions</header>
+                <ol class="alog" id="alog"></ol>
+              </div>
+              <div class="dock" aria-hidden="true">
+                <span class="ico"><svg><use href="#i-finder"/></svg></span>
+                <span class="ico" id="dockCalc"><svg><use href="#i-calc"/></svg></span>
+                <span class="ico"><svg><use href="#i-mail"/></svg></span>
+                <span class="ico"><svg><use href="#i-notes"/></svg></span>
+                <span class="ico open"><svg><use href="#i-tz"/></svg></span>
+              </div>
+              <div class="gcur" id="ghost" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#arrow" fill="#fff" stroke="#3A47A0"/></svg><span class="tag">Thozha</span></div>
+            </div>
+          </div>
+
+          <div class="pane" data-step="Approval" role="tabpanel">
+            <div class="copy">
+              <span class="mono">05 · Android companion</span>
+              <h3>Nothing risky happens without your yes.</h3>
+              <p>When an action could change something that matters, it waits for you. Approve it, reject it, or stop everything from your phone.</p>
+              <span class="sim mono">Interactive mock · try the buttons</span>
+            </div>
+            <div class="viz vz-phone">
+              <div class="phone">
+                <div class="s">
+                  <div class="sb" aria-hidden="true"><span>9:41</span><span>5G ▮▮▮</span></div>
+                  <div class="notif"><svg aria-hidden="true"><use href="#i-tz"/></svg><span><b>Thozha</b> · 1 request waiting</span></div>
+                  <div class="card" id="apcard">
+                    <span class="mono" style="color:var(--indigo)">Needs your approval</span>
+                    <b>Push the parseDate fix to "main"?</b>
+                    <span class="meta2">Coder agent · 2 files · tests passing</span>
+                    <div class="acts">
+                      <button class="yes" data-a="ok" data-t="Approved. Pushing now.">Approve</button>
+                      <button data-a="no" data-t="Rejected. Nothing was changed.">Reject</button>
+                      <button class="stop" data-a="no" data-t="Cancelled. All 3 tasks stopped.">Cancel all tasks</button>
+                    </div>
+                  </div>
+                  <div class="status" id="apstatus" aria-live="polite">Waiting for you</div>
+                </div>
+              </div>
+              <button class="btn sm ghost" id="apReset">New request</button>
+            </div>
+          </div>
+
+          <div class="pane" data-step="Verify" role="tabpanel">
+            <div class="copy">
+              <span class="mono">06 · Verification and delivery</span>
+              <h3>Checked, not just claimed.</h3>
+              <p>A separate verifier re-runs the work. If something isn't covered, the report says so, and you get a short honest summary rather than a cheerful guess.</p>
+              <div class="ctl"><button class="btn sm" id="tRun">Replay the check</button></div>
+              <span class="sim mono">Illustrative simulation</span>
+            </div>
+            <div class="viz">
+              <div class="vz-verify">
+                <div class="term" id="term" aria-live="polite">
+                  <div>$ npm test</div>
+                  <div class="f">✗ parseDate › handles month end</div>
+                  <div>coder: fix off-by-one in parseDate.ts</div>
+                  <div>verifier: re-running the full suite…</div>
+                  <div class="p">✓ 48 passed · 0 failed</div>
+                  <div class="v">verdict: pass with gaps · no end-to-end tests</div>
+                </div>
+                <div class="deliver wait" id="deliver"><span class="badge" aria-hidden="true">✓</span><div><b>Fixed and checked.</b> The month-end bug is gone and all 48 tests pass. There are no end-to-end tests, so I couldn't check the UI.<small>Delivered by voice and in chat</small></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="teach wrap" id="teach">
+      <div class="head">
+        <div><span class="kicker mono" data-r>07 · Teach Mode</span><h2 data-r>Show it once. Review it. Then decide.</h2></div>
+        <p data-r>Teach Mode watches a short session you agree to, turns what you did into plain steps you can edit, and saves them as a disabled draft. Nothing runs until you switch it on.</p>
+      </div>
+      <div class="teach-grid">
+        <div class="tdesk" id="tdesk" aria-hidden="true">
+          <div class="desk"><svg class="wall"><rect width="100%" height="100%" fill="url(#wallk)"/></svg></div>
+          <div class="menubar"><svg viewBox="0 0 40 40"><use href="#mark"/></svg><span id="tApp">Finder</span><span>File</span><span>Edit</span><span>View</span><span class="r">9:41</span></div>
+          <div class="rec"><i></i><span id="tTime">00:00</span></div>
+          <div class="win mail closed" id="tMail">
+            <div class="mt"><div class="tl"><i></i><i></i><i></i></div><div class="search" id="tSearch">Search</div></div>
+            <div class="mb">
+              <div class="list">
+                <div class="item" data-m="0"><b>Billing · Acme Cloud</b>Invoice for May</div>
+                <div class="item" data-m="1"><b>Priya</b>Lunch on Friday?</div>
+                <div class="item" data-m="2"><b>Billing · Fibrenet</b>Your invoice is ready</div>
+                <div class="item" data-m="3"><b>Calendar</b>Weekly sync moved</div>
+              </div>
+              <div class="read" id="tRead">
+                <h5 id="tSubj">Select a message</h5>
+                <div class="ph" style="width:90%"></div><div class="ph" style="width:70%"></div>
+                <span class="att" id="tAtt" style="visibility:hidden"><svg><use href="#i-pdf"/></svg>invoice-may.pdf</span>
+              </div>
+            </div>
+          </div>
+          <div class="win files closed" id="tFiles">
+            <div class="mt"><div class="tl"><i></i><i></i><i></i></div>Invoices</div>
+            <div class="fl" id="tFl"><div><svg><use href="#i-pdf"/></svg>invoice-apr.pdf</div><div><svg><use href="#i-pdf"/></svg>invoice-mar.pdf</div></div>
+          </div>
+          <div class="dock">
+            <span class="ico"><svg><use href="#i-finder"/></svg></span>
+            <span class="ico"><svg><use href="#i-calc"/></svg></span>
+            <span class="ico" id="tDockMail"><svg><use href="#i-mail"/></svg></span>
+            <span class="ico"><svg><use href="#i-notes"/></svg></span>
+            <span class="ico open"><svg><use href="#i-tz"/></svg></span>
+          </div>
+          <div class="gcur" id="tCur"><svg viewBox="0 0 24 24"><use href="#arrow" fill="#14161B" stroke="#fff"/></svg><span class="tag" id="tCurTag">You</span></div>
+        </div>
+
+        <div class="tpanel" id="tpanel">
+          <div class="tsteps" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+
+          <div class="tphase on" data-p="0">
+            <span class="mono" style="color:var(--indigo)">Step 1 of 4 · Consent</span>
+            <h3>Let Thozha watch one session</h3>
+            <p>It only observes while the red light is on, and only for the time you choose. Here you'll play the part of someone filing an invoice from Mail.</p>
+            <label class="consent"><input type="checkbox" id="tConsent" /> I agree to Thozha observing this session.</label>
+            <label class="field">Session length
+              <select id="tLen"><option>30 s</option><option selected>60 s</option><option>5 min</option><option>10 min</option></select>
+            </label>
+            <div class="tactions"><button class="btn" id="tStart" disabled>Start teaching</button></div>
+          </div>
+
+          <div class="tphase" data-p="1">
+            <span class="mono" style="color:var(--indigo)">Step 2 of 4 · Observing</span>
+            <h3>Watching what you do</h3>
+            <p>Each action is captured as you go.</p>
+            <ol class="events" id="tEvents" aria-live="polite"></ol>
+            <div class="tactions"><button class="btn ghost sm" id="tStop">Stop early</button></div>
+          </div>
+
+          <div class="tphase" data-p="2">
+            <span class="mono" style="color:var(--indigo)">Step 3 of 4 · Review</span>
+            <h3>Here's what it learned</h3>
+            <p>Edit the wording, reorder or remove steps. This is what would run later.</p>
+            <ol class="wf" id="tWf"></ol>
+            <div class="tactions"><button class="btn" id="tSave">Save as draft</button><button class="btn ghost sm" id="tAdd">Add step</button></div>
+          </div>
+
+          <div class="tphase" data-p="3">
+            <span class="mono" style="color:var(--indigo)">Step 4 of 4 · Saved</span>
+            <h3>Saved. Switched off.</h3>
+            <div class="draft">
+              <div class="row"><b id="tName">File billing invoices</b><span class="toggle" role="img" aria-label="Disabled"></span></div>
+              <div class="row"><span class="tag">Draft · disabled</span><span class="vnote" id="tCount">4 steps</span></div>
+            </div>
+            <p>It won't run until you review it again and turn it on yourself.</p>
+            <div class="tactions"><button class="btn sm" id="tReplay">Replay preview</button><button class="btn ghost sm" id="tReset">Start over</button></div>
+          </div>
+          <span class="sim mono" style="margin-top:0">Interactive mock · nothing is recorded</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="seam" data-seam aria-hidden="true"><svg viewBox="0 0 520 40"><path d="M0 20 H230 C240 20 244 8 260 8 C276 8 280 32 260 32 C240 32 244 20 260 20 H520"/><circle cx="260" cy="20" r="2"/></svg></div>
+
+    <section class="caps wrap" id="caps">
+      <div class="head">
+        <h2 data-r>The small things that make it useful.</h2>
+        <p data-r>All of these exist in the assistant today. We left out anything still on the roadmap.</p>
+      </div>
+      <div class="capgrid">
+        {[
+          ['Background work', 'Keep talking while it works', 'Long jobs run on their own. Ask something else, check progress, change direction or cancel.'],
+          ['Voices', 'Five voices to choose from', 'Aoede, Puck, Charon, Kore and Fenrir. Switch whenever you like.'],
+          ['Desktop', 'HeyClicky', 'Point, click and type on your Mac, with a ghost cursor you can always see and stop.'],
+          ['Phone', 'Android companion', 'Approvals, rejections and progress, wherever you are.'],
+          ['Learning', 'Teach Mode', 'Learns a workflow from one demonstration and saves it switched off.'],
+        ].map(([k, h, p]) => (
+          <div class="cap" data-r>
+            <svg class="knot" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4 Q24 4 24 14 Q24 24 14 24 Q4 24 4 14 Q4 4 14 4Z M14 9 L19 14 L14 19 L9 14Z"/></svg>
+            <span class="mono">{k}</span><h4>{h}</h4><p>{p}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="night" id="privacy">
+      <div class="wrap">
+        <div class="head">
+          <div><span class="kicker mono" data-r>Privacy and control</span><h2 data-r>Your desk. Your data. Your call.</h2></div>
+          <p data-r>Thozha asks before it acts and keeps your information where it belongs.</p>
+        </div>
+        <div class="ledger">
+          <div data-r><span class="mono">01</span><b>Approval gates</b><p>Risky actions pause for a clear yes, on your desktop or your phone.</p></div>
+          <div data-r><span class="mono">02</span><b>Local when you want it</b><p>Send private work to a model on your own machine so it never leaves.</p></div>
+          <div data-r><span class="mono">03</span><b>Always interruptible</b><p>Reject, cancel or take over at any step. Teach Mode only watches with consent.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="end wrap">
+      <div class="end-grid">
+        <h2 data-r>A friend at your desk who actually gets things done.</h2>
+        <div data-r>
+          <p>Thozha is built by a small independent team. If you'd like to follow along or try it early, start with the demos above.</p>
+          <div class="cta"><a class="btn" href="#journey">Walk through a request <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" href="#teach">Try Teach Mode</a></div>
+        </div>
+      </div>
+      <footer class="sig" data-sig>
+        <span><span class="ta" lang="ta">தோழா</span> &nbsp;·&nbsp; Thozha means friend</span>
+        <svg viewBox="0 0 120 36" aria-hidden="true"><path d="M2 18 H34 C42 18 44 6 52 6 C60 6 60 30 68 30 C76 30 78 6 86 6 C94 6 96 18 104 18 H118"/></svg>
+        <span class="mono">Every demo here is a simulation</span>
+      </footer>
+    </section>
+  </main>
+
+  <script>import '../scripts/site.ts';</script>
+</Base>

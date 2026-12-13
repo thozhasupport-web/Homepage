@@ -1,0 +1,27 @@
+{
+  "name": "thozha-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Thozha — premium static product website (Astro, GitHub Pages)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "verify": "node tools/verify-dist.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "@fontsource/noto-sans-tamil": "^5.3.1",
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/language-server": "2.15.4",
+    "typescript": "^5.8.0"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.15.4"
+  }
+}
