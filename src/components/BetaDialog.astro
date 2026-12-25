@@ -1,0 +1,39 @@
+---
+// A mail link does nothing on a computer with no mail app, so offer Gmail and copying too.
+const to = 'vijaycoc66@gmail.com';
+const subject = 'THOZHA beta';
+const body = 'Hi, I would like to try THOZHA.\nMy Mac and macOS version:\nMy Android phone:';
+const q = encodeURIComponent;
+const mailto = `mailto:${to}?subject=${q(subject)}&body=${q(body)}`;
+const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${q(to)}&su=${q(subject)}&body=${q(body)}`;
+---
+<dialog class="beta-dialog" id="betaDialog" aria-labelledby="betaTitle">
+  <h3 id="betaTitle">Send me a message</h3>
+  <p>Tell me your Mac and, if you have one, your Android phone.</p>
+  <a class="btn" href={gmail} target="_blank" rel="noopener">Write it in Gmail</a>
+  <a class="btn ghost" href={mailto}>Open my mail app</a>
+  <button class="btn ghost" type="button" data-copy={to}>Copy {to}</button>
+  <form method="dialog"><button class="close">Close</button></form>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#betaDialog')!;
+  document.addEventListener('click', (e) => {
+    const t = e.target as Element;
+    if (t.closest('[data-beta]')) { e.preventDefault(); dialog.showModal(); }
+    else if (t === dialog) dialog.close();
+  });
+  const copy = dialog.querySelector<HTMLButtonElement>('[data-copy]')!;
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(copy.dataset.copy!); copy.textContent = 'Copied'; }
+    catch { copy.textContent = copy.dataset.copy!; }
+  });
+</script>
+<style is:global>
+  .beta-dialog{margin:auto;width:min(92vw,400px);padding:26px;border:1px solid var(--line-2);border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+  .beta-dialog::backdrop{background:rgba(10,10,10,.55)}
+  .beta-dialog>*{display:flex;justify-content:center;width:100%;margin:0 0 10px}
+  .beta-dialog h3,.beta-dialog p{justify-content:flex-start}
+  .beta-dialog p{color:var(--ink-2);margin-bottom:18px}
+  .beta-dialog form{margin:0}
+  .beta-dialog .close{background:none;border:0;color:var(--mute);cursor:pointer;font:inherit;padding:6px}
+</style>

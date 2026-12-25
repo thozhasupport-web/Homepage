@@ -1,0 +1,352 @@
+---
+// A clickable copy of the Mac app and the phone app, with sample data. Nothing here is real.
+import Logo from './Logo.astro';
+const icons: Record<string, string> = {
+  chat: '<path d="M4 5h11v8H9l-4 3v-3H4z"/><path d="M15 9h5v8h-1v3l-4-3h-4v-4"/>',
+  web: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/>',
+  layers: '<path d="m12 4 9 4.5-9 4.5-9-4.5z"/><path d="m3 12.5 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/>',
+  apps: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  phone: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>',
+  pad: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 14h18M12 14v5"/>',
+  dots: '<path d="M6 6h.01M12 6h.01M18 6h.01M6 12h.01M12 12h.01M18 12h.01M6 18h.01M12 18h.01M18 18h.01" stroke-width="3"/>',
+  more: '<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3.4"/>',
+  lock: '<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0"/>',
+  up: '<path d="M12 19V5m-6 6 6-6 6 6"/>',
+};
+const icon = (name: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+const rail = [['work', 'chat', 'Work'], ['browser', 'web', 'Browser'], ['projects', 'folder', 'Projects'], ['assistants', 'layers', 'Assistants'], ['apps', 'apps', 'Apps'], ['phone', 'phone', 'Phone'], ['settings', 'gear', 'Settings']];
+const tabs = [['talk', 'mic', 'Talk'], ['pad', 'pad', 'Pad'], ['keys', 'apps', 'Keys'], ['apps', 'dots', 'Apps'], ['more', 'more', 'More']];
+---
+<section class="wrap ad" id="screens">
+  <div class="head">
+    <h2 data-r>Try the app.</h2>
+    <p data-r>Press anything. It is a copy with sample data, so nothing on your computer is touched.</p>
+  </div>
+
+  <div class="ad-switch" role="tablist" aria-label="Choose a device">
+    <button role="tab" data-device="mac" aria-selected="true">Desktop</button>
+    <button role="tab" data-device="phone" aria-selected="false">Phone</button>
+  </div>
+  <div class="ad-try" aria-label="Sample requests">
+    <span class="mono">Try:</span>
+    <button data-ask="calc">Calculate 24 × 17</button>
+    <button data-ask="note">Notes-la “Friday plan” nu type pannu</button>
+    <button data-ask="send">Message Priya I’m late</button>
+    <button data-ask="site">Build a band website</button>
+  </div>
+
+  <div class="ad-stage" data-device="mac">
+    <div class="ad-fit">
+      <div class="ad-mac" aria-label="THOZHA on a Mac, sample">
+        <nav class="ad-rail">
+          <span class="ad-logo"><Logo /></span>
+          {rail.map(([id, i, name]) => <button class="ad-key" data-view={id} title={name} aria-label={name} set:html={icon(i)} />)}
+        </nav>
+        <div class="ad-main">
+          <div class="ad-status">
+            <div><b class="ad-state">READY</b><span class="ad-sub">Gemini answers · Codex writes code</span></div>
+            <button class="ad-stop" data-stop aria-label="Stop" disabled><i></i></button>
+          </div>
+          <div class="ad-view"></div>
+          <form class="ad-ask">
+            <input aria-label="Ask THOZHA" placeholder="Ask THOZHA…" maxlength="80" />
+            <button class="ad-key" aria-label="Send" set:html={icon('up')} />
+            <button class="ad-key hot" type="button" data-ask="voice" aria-label="Speak a sample request" set:html={icon('mic')} />
+          </form>
+        </div>
+        <aside class="ad-side">
+          <div class="ad-card"><small>CREW</small><div class="ad-crew"></div></div>
+          <div class="ad-card"><small>PHONE</small><button class="ad-btn" data-device="phone">Open the phone view</button></div>
+          <button class="ad-key ad-private" data-private aria-pressed="false"><span set:html={icon('lock')} />Private</button>
+        </aside>
+      </div>
+    </div>
+
+    <div class="ad-phone" aria-label="THOZHA on Android, sample">
+      <div class="ad-top"><span><Logo /> THOZHA</span><em>WI-FI</em><button class="ad-stop sm" data-stop aria-label="Stop" disabled><i></i></button></div>
+      <div class="ad-lcd" aria-live="polite"><small><span class="ad-state">READY</span><span>SAMPLE MAC</span></small><b class="ad-say">What shall we do?</b><p class="ad-said">Speak and your Mac does it.</p></div>
+      <div class="ad-body"></div>
+      <nav class="ad-tabs">
+        {tabs.map(([id, i, name]) => <button class="ad-key" data-tab={id} aria-label={name}><i></i><span set:html={icon(i)} /><small>{name}</small></button>)}
+      </nav>
+    </div>
+  </div>
+</section>
+
+<script>
+  type Job = { id: number; text: string; state: 'working' | 'count' | 'done' | 'stopped'; steps: string[]; at: number; reply: string; left: number };
+  const root = document.querySelector<HTMLElement>('.ad')!;
+  const all = <T extends Element = HTMLElement>(s: string) => [...root.querySelectorAll<T>(s)];
+  const one = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const stage = one('.ad-stage'), view = one('.ad-view'), body = one('.ad-body'), mac = one('.ad-mac'), fit = one('.ad-fit');
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+
+  const samples: Record<string, { text: string; steps: string[]; reply: string; send?: boolean }> = {
+    calc: { text: 'Open Calculator and calculate 24 × 17', steps: ['Opening Calculator', 'Typing 24 × 17', 'Reading the display'], reply: '24 × 17 is 408. I checked it in Calculator.' },
+    note: { text: 'Notes-la “Friday plan” nu type pannu', steps: ['Opening Notes', 'Typing the text', 'Reading the note back'], reply: 'Note-la “Friday plan” type pannitten.' },
+    send: { text: 'Message Priya: running ten minutes late', steps: ['Opening Messages', 'Writing to Priya'], reply: 'Sent to Priya. This is a sample, so nothing was really sent.', send: true },
+    site: { text: 'Build a one-page website about my favourite band', steps: ['Planning the page', 'Writing index.html', 'Adding the styles', 'Checking that it loads'], reply: 'Your page is ready. It is in Projects.' },
+  };
+  const assistants = [
+    { name: 'Gemini', on: true }, { name: 'Codex', on: true }, { name: 'Claude Code', on: true },
+    { name: 'Claude', on: false }, { name: 'OpenAI', on: false }, { name: 'Ollama', on: false },
+  ];
+
+  let jobs: Job[] = [], nextId = 1, page = 'work', tab = 'talk', priv = false, built = false, note = '', pointer = { x: 50, y: 50 };
+  const busy = () => jobs.filter((j) => j.state === 'working' || j.state === 'count');
+  const answering = () => (priv ? 'This Mac' : assistants.find((a) => a.on)?.name ?? 'No assistant');
+
+  function ask(key: string, typed = '') {
+    const s = samples[key];
+    const job: Job = s
+      ? { id: nextId++, text: s.text, steps: s.steps, reply: s.reply, at: 0, state: 'working', left: s.send ? 5 : -1 }
+      : { id: nextId++, text: typed, steps: ['Reading your request'], reply: 'This is a sample, so I only know the four examples above. On your Mac, THOZHA would work on this.', at: 0, state: 'working', left: -1 };
+    jobs = [...jobs.slice(-3), job];
+    note = '';
+    if (page !== 'work') page = 'work';
+    draw();
+  }
+  function stop() {
+    busy().forEach((j) => (j.state = 'stopped'));
+    draw();
+  }
+
+  // One clock for every job, so Stop only has to change their state.
+  setInterval(() => {
+    if (!busy().length) return;
+    for (const j of busy()) {
+      if (j.state === 'working') {
+        if (j.at < j.steps.length - 1) j.at++;
+        else if (j.left >= 0) j.state = 'count';
+        else finish(j);
+      } else if (--j.left <= 0) finish(j);
+    }
+    draw();
+  }, 1000);
+  function finish(j: Job) {
+    j.state = 'done';
+    if (j.text === samples.site.text) built = true;
+  }
+
+  const jobCard = (j: Job) => {
+    const label = { working: `WORKING · ${j.steps[j.at]}`, count: `SENDING IN ${j.left}`, done: 'DONE', stopped: 'STOPPED · You pressed Stop' }[j.state];
+    const live = j.state === 'working' || j.state === 'count';
+    return `<div class="ad-you">${esc(j.text)}</div><div class="ad-job ${j.state}"><i></i><div><b>${esc(j.text)}</b><small>${label}</small>
+      ${live ? `<div class="ad-bar">${j.steps.map((_, i) => `<u class="${i <= j.at ? 'on' : ''}"></u>`).join('')}</div>` : ''}</div>
+      ${live ? '<button class="ad-btn warn" data-stop>Cancel</button>' : ''}</div>
+      ${j.state === 'done' ? `<div class="ad-reply"><i></i>${esc(j.reply)}</div>` : ''}`;
+  };
+
+  const tile = (title: string, sub: string, attr = '') => `<button class="ad-tile" ${attr}><b>${title}</b><small>${sub}</small></button>`;
+  const views: Record<string, () => string> = {
+    work: () => jobs.length ? jobs.map(jobCard).join('') : `<h3>What shall we do?</h3><div class="ad-grid three">${tile('Calculate', 'Open Calculator and work out 24 × 17', 'data-ask="calc"')}${tile('Tanglish', 'Notes-la “Friday plan” nu type pannu', 'data-ask="note"')}${tile('Build', 'A one-page website about my favourite band', 'data-ask="site"')}</div>`,
+    browser: () => `<div class="ad-url"><span>${note === 'page' ? 'example.com/filter-coffee' : 'Search or enter address'}</span></div><div class="ad-web">
+      <div class="ad-page">${note === 'page' ? '<h4>Filter coffee at home</h4><p>Use two spoons of powder for one cup. Let the decoction drip for fifteen minutes before adding hot milk.</p>' : '<span class="ad-logo"><svg viewBox="0 0 24 24"><path d="M3 6h13v4h-4.5v10h-4V10H3z" fill="currentColor"/><circle cx="20" cy="6" r="2.6" fill="#FF5A1F"/></svg></span><button class="ad-btn" data-page>Search “how to make filter coffee”</button>'}</div>
+      <div class="ad-panel"><b>THOZHA</b><p>${note === 'page' ? 'This page says: two spoons of powder a cup, and fifteen minutes to drip.' : 'Ask about the page, or tell me what to do on it.'}</p></div></div>`,
+    projects: () => `<h3>Projects</h3>${built ? '<div class="ad-row"><div><b>Favourite band</b><small>Edited just now</small></div><button class="ad-btn" data-preview>Open</button></div>' : ''}<div class="ad-row"><div><b>Tea shop menu</b><small>Sample project</small></div><button class="ad-btn" data-preview="tea">Open</button></div>
+      ${note === 'band' ? '<div class="ad-site band"><b>THE MONSOON STRINGS</b><p>Tour · Chennai 12 Jan · Madurai 19 Jan · Coimbatore 26 Jan</p><span></span><span></span><span></span></div>' : ''}
+      ${note === 'tea' ? '<div class="ad-site tea"><b>Murugan Tea Stall</b><p>Tea ₹12 · Filter coffee ₹20 · Bajji ₹30</p></div>' : ''}
+      ${built ? '' : '<p class="ad-hint">Press “Build a band website” above and it appears here.</p>'}`,
+    assistants: () => `<h3>Assistants</h3><p class="ad-hint">The first one switched on answers. When it runs out, the next carries on.</p><div class="ad-grid three">${assistants.map((a, i) => `<button class="ad-tile ${a.on ? 'on' : ''}" data-assistant="${i}" aria-pressed="${a.on}"><b>${a.name}</b><small>${a.on ? '● on' : 'off'}</small></button>`).join('')}</div>`,
+    apps: () => `<h3>Apps</h3><p class="ad-hint">${note || 'Pick an app for its one-press buttons.'}</p><div class="ad-grid four">${['Calculator', 'Notes', 'Messages', 'Calendar', 'Mail', 'Music', 'Logic Pro', 'DaVinci Resolve'].map((n) => tile(n, 'on this Mac', `data-app="${n}"`)).join('')}</div>`,
+    phone: () => `<h3>Phone</h3><div class="ad-row"><div><b>Use your Android phone</b><small>Talk, type, send files, see the Mac, use it as a touchpad</small></div><button class="ad-btn" data-device="phone">Open the phone view</button></div>`,
+    settings: () => `<h3>Settings</h3>${note ? `<p class="ad-hint">${note}</p>` : ''}<div class="ad-grid three">${[['Live voice', 'On this Mac'], ['Reminders', 'Call Amma at 7 PM'], ['Routines', 'run morning'], ['Memory', '2 things'], ['Hand control', 'Off'], ['Dictation', 'Speak into any box'], ['Privacy', 'Counts down first'], ['Permissions', 'All allowed'], ['Health check', 'Everything is fine']].map(([t, s]) => tile(t, s, `data-setting="${t}"`)).join('')}</div>`,
+  };
+  const settingText: Record<string, string> = {
+    'Live voice': 'Speak without a wake word. Say “stop” or “niruthu” to stop.', Reminders: '“Remind me to call Amma at 7” sets one. A morning brief reads your day.',
+    Routines: 'Say “watch me”, do a task, then “remember this as morning”.', Memory: '“Remember that I like dark mode.” You can read and delete every item.',
+    'Hand control': 'Point and click with your hand in front of the camera.', Dictation: 'Your words go into whatever box you are typing in.',
+    Privacy: 'Sending or deleting counts down five seconds first.', Permissions: 'THOZHA uses only what macOS lets you allow.', 'Health check': 'Checks that the assistant, voice and permissions work.',
+  };
+
+  const bodies: Record<string, () => string> = {
+    talk: () => `<button class="ad-mic" data-ask="voice" aria-label="Speak a sample request"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button><small class="ad-cap">TAP TO TALK</small><div class="ad-chips"><button data-ask="calc">24 × 17</button><button data-ask="note">Tanglish note</button><button data-ask="send">Message Priya</button></div>`,
+    pad: () => `<div class="ad-pad" role="application" aria-label="Touchpad: drag to move the pointer"><div class="ad-mini"><span></span><span></span><i style="left:${pointer.x}%;top:${pointer.y}%"></i></div><small>DRAG TO MOVE THE POINTER · TAP TO CLICK</small></div>`,
+    keys: () => `<div class="ad-grid three">${['◀◀', '▶❙❙', '▶▶', 'Vol −', 'Mute', 'Vol +', 'Copy', 'Paste', 'Undo'].map((k) => `<button class="ad-tile" data-key="${k}"><b>${k}</b></button>`).join('')}</div><p class="ad-hint">${note || 'Press a key and the result shows here.'}</p>`,
+    apps: () => `<div class="ad-grid three">${['Calculator', 'Notes', 'Messages', 'Calendar', 'Music', 'Logic Pro'].map((n) => `<button class="ad-tile" data-app="${n}"><b>${n}</b></button>`).join('')}</div><p class="ad-hint">${note || 'Tap an app to open it on the Mac.'}</p>`,
+    more: () => `<div class="ad-grid three">${['Files', 'Get copy', 'Send copy', 'Camera', 'Voice', 'Alerts'].map((n) => `<button class="ad-tile" data-key="${n}"><b>${n}</b></button>`).join('')}</div><p class="ad-hint">${note || 'Files and the clipboard travel both ways.'}</p>`,
+  };
+
+  let lastView = '', lastBody = '';
+  function draw() {
+    const running = busy(), last = jobs.at(-1);
+    all('.ad-state').forEach((e) => (e.textContent = running.length ? 'WORKING' : priv ? 'PRIVATE' : 'READY'));
+    one('.ad-sub').textContent = priv ? 'Nothing goes online' : `${answering()} answers · ${assistants[1].on ? 'Codex writes code' : 'no coding assistant'}`;
+    one('.ad-say').textContent = last ? (last.state === 'done' ? 'Done.' : last.state === 'stopped' ? 'Stopped.' : last.state === 'count' ? `Sending in ${last.left}` : 'On it.') : 'What shall we do?';
+    one('.ad-said').textContent = last ? (last.state === 'done' ? last.reply : last.state === 'stopped' ? 'Nothing more will happen.' : last.text) : 'Speak and your Mac does it.';
+    all<HTMLButtonElement>('.ad-stop').forEach((b) => (b.disabled = !running.length));
+    one('.ad-crew').innerHTML = assistants.map((a, i) => (i < 3 || a.on ? `<button class="ad-mate" data-assistant="${i}" aria-pressed="${a.on}"><span><b>${a.name}</b><small>${!a.on ? 'off' : a.name === answering() ? 'answering now' : 'in line'}</small></span><u></u></button>` : '')).join('');
+    one('[data-private]').setAttribute('aria-pressed', String(priv));
+    all('[data-view]').forEach((b) => b.classList.toggle('sel', b.getAttribute('data-view') === page));
+    all('[data-tab]').forEach((b) => b.classList.toggle('sel', b.getAttribute('data-tab') === tab));
+    // Only replace what changed, so a button under the finger is not swapped out mid-press.
+    const v = views[page](), m = bodies[tab]();
+    if (v !== lastView) { view.innerHTML = lastView = v; if (page === 'work') view.scrollTop = view.scrollHeight; }
+    if (m !== lastBody) body.innerHTML = lastBody = m;
+  }
+
+  let voice = 0;
+  root.addEventListener('click', (e) => {
+    const t = (e.target as Element).closest<HTMLElement>('button');
+    if (!t) return;
+    const d = t.dataset;
+    if (d.ask !== undefined) return ask(d.ask === 'voice' ? ['calc', 'note', 'send', 'site'][voice++ % 4] : d.ask);
+    if (d.stop !== undefined) return stop();
+    if (d.device) return device(d.device);
+    if (d.view) { page = d.view; note = ''; }
+    if (d.tab) { tab = d.tab; note = ''; }
+    if (d.private !== undefined) priv = !priv;
+    if (d.assistant) { const a = assistants[Number(d.assistant)]; a.on = !a.on; }
+    if (d.page !== undefined) note = 'page';
+    if (d.preview !== undefined) note = d.preview === 'tea' ? 'tea' : 'band';
+    if (d.setting) note = settingText[d.setting];
+    if (d.app) note = `${d.app} opened on the sample Mac.`;
+    if (d.key) note = `${d.key}: done on the sample Mac.`;
+    draw();
+  });
+  one<HTMLFormElement>('.ad-ask').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = one<HTMLInputElement>('.ad-ask input');
+    const text = input.value.trim();
+    if (text) ask('typed', text);
+    input.value = '';
+  });
+  // Dragging on the phone's pad moves the pointer drawn above it.
+  body.addEventListener('pointermove', (e) => {
+    const pad = (e.target as Element).closest<HTMLElement>('.ad-pad');
+    if (!pad || (e.pointerType === 'mouse' && e.buttons !== 1)) return;
+    const r = pad.getBoundingClientRect(), at = (v: number) => Math.round(Math.min(96, Math.max(2, v)));
+    pointer = { x: at(((e.clientX - r.left) / r.width) * 100), y: at(((e.clientY - r.top) / r.height) * 100) };
+    const i = pad.querySelector<HTMLElement>('i')!;
+    i.style.left = `${pointer.x}%`;
+    i.style.top = `${pointer.y}%`;
+    lastBody = '';
+  });
+
+  function device(name: string) {
+    stage.dataset.device = name;
+    all('[role=tab][data-device]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.device === name)));
+    scale();
+  }
+  // The Mac window is drawn at one size and shrunk to fit.
+  function scale() {
+    if (!fit.clientWidth) return;
+    const k = Math.min(1, fit.clientWidth / 960);
+    mac.style.transform = `scale(${k})`;
+    fit.style.height = `${600 * k}px`;
+  }
+  new ResizeObserver(scale).observe(stage);
+  draw();
+  if (matchMedia('(max-width: 720px)').matches) device('phone');
+</script>
+
+<style is:global>
+  /* The app's own light and dark colours. */
+  .ad{--d-paper:#D6D6D1;--d-sheet:#ECECE7;--d-sunk:#C9C9C3;--d-ink:#151513;--d-ink2:#3F3F3A;--d-mute:#55554F;--d-raise:#F8F8F4;--d-card:#CDCDC7;--d-edge:#A3A39C;--d-off:#9C9C95;--d-acc:#8F2F06}
+  html[data-theme=dark] .ad{--d-paper:#1B1B19;--d-sheet:#2F2F2C;--d-sunk:#131312;--d-ink:#F4F4F0;--d-ink2:#B9B9B3;--d-mute:#9A9A93;--d-raise:#3A3A36;--d-card:#242422;--d-edge:#0b0b0a;--d-off:#55554F;--d-acc:#FF8A50}
+  .ad{padding-bottom:var(--s9)}
+  .ad button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+  .ad button:disabled{cursor:default}
+  .ad-switch{display:flex;gap:6px;width:max-content;margin:0 auto var(--s4);padding:5px;border-radius:999px;background:var(--d-sunk);box-shadow:inset 0 0 0 1px var(--line)}
+  .ad .ad-switch button{padding:10px 28px;border-radius:999px;font-weight:500;color:var(--ink-2)}
+  .ad .ad-switch button[aria-selected=true]{background:#FF5A1F;color:#151513}
+  .ad-try{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-bottom:var(--s5);color:var(--mute)}
+  .ad .ad-try button{color:var(--ink)}
+  .ad .ad-try button{padding:8px 14px;border-radius:999px;background:var(--d-sheet);font-size:.88rem;box-shadow:0 3px 0 var(--d-edge)}
+  .ad .ad-try button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--d-edge)}
+  .ad-stage[data-device=mac] .ad-phone,.ad-stage[data-device=phone] .ad-fit{display:none}
+  .ad-fit{position:relative;max-width:960px;margin:0 auto;height:600px}
+  .ad-mac{position:absolute;top:0;left:0;width:960px;height:600px;transform-origin:0 0;display:grid;grid-template-columns:66px 1fr 210px;grid-template-rows:600px;gap:12px;padding:14px;border-radius:18px;background:var(--d-paper);box-shadow:0 0 0 1px var(--line-2),0 40px 80px -34px rgba(0,0,0,.55);font-size:14px;line-height:1.4;text-align:left;color:var(--d-ink)}
+  .ad-mac>*{min-height:0;height:572px}
+  .ad-rail,.ad-main,.ad-side{display:flex;flex-direction:column;gap:9px}
+  .ad-logo svg,.ad-top svg{width:30px;height:30px}
+  .ad-rail .ad-logo{display:grid;place-items:center;height:40px}
+  .ad-rail button:last-child{margin-top:auto}
+  .ad .ad-key{display:grid;place-items:center;flex:none;width:44px;height:42px;margin:0 auto;border-radius:12px;background:var(--d-sheet);box-shadow:0 3px 0 var(--d-edge)}
+  .ad .ad-key:active{transform:translateY(2px);box-shadow:0 1px 0 var(--d-edge)}
+  .ad-key svg{width:20px;height:20px}
+  .ad .ad-key.sel{color:var(--d-acc);background:var(--d-sunk);box-shadow:inset 0 0 0 1px #B93A0C}
+  .ad .ad-key.hot{background:#FF5A1F;color:#151513;box-shadow:0 3px 0 #B93A0C}
+  .ad-status{display:flex;justify-content:space-between;align-items:center;flex:none;padding:12px 16px;border-radius:14px;background:var(--d-sunk)}
+  .ad-status b{display:block;font:500 21px var(--mono);letter-spacing:.08em}
+  .ad-sub{font:400 11px var(--mono);color:var(--d-ink2)}
+  .ad .ad-stop{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:50%;background:#D9362B;box-shadow:0 3px 0 #6d130d}
+  .ad .ad-stop:disabled{opacity:.4}
+  .ad-stop i{width:13px;height:13px;border-radius:3px;background:#fff}
+  .ad-view{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:14px;background:var(--d-sunk)}
+  .ad-view>*{flex:none}
+  .ad-view>h3{font-size:22px;margin:0}
+  .ad-view>h3:first-child:has(+.ad-grid.three:last-child){margin-top:auto}
+  .ad-grid{display:grid;gap:10px}
+  .ad-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ad-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ad .ad-tile{display:grid;gap:4px;align-content:start;text-align:left;padding:12px;border-radius:12px;background:var(--d-sheet);box-shadow:0 3px 0 var(--d-edge)}
+  .ad .ad-tile:active{transform:translateY(2px);box-shadow:0 1px 0 var(--d-edge)}
+  .ad .ad-tile.on{box-shadow:inset 0 0 0 1.5px #FF5A1F,0 3px 0 var(--d-edge)}
+  .ad-tile b{font-weight:600;font-size:13px}.ad-tile small{color:var(--d-ink2);font-size:11.5px}
+  .ad-you{align-self:flex-end;max-width:75%;padding:8px 12px;border-radius:12px;background:var(--d-raise)}
+  .ad-job{display:flex;gap:10px;align-items:center;padding:11px 14px;border-radius:12px;background:var(--d-sheet);animation:swap .3s var(--ease)}
+  .ad-job>i,.ad-reply i{width:9px;height:9px;flex:none;border-radius:50%;background:#FF5A1F}
+  .ad-job>div{flex:1;min-width:0}.ad-job b{display:block;font-weight:600}
+  .ad-job small{font:400 11px var(--mono);color:var(--d-ink2)}
+  .ad-job.done>i{background:var(--ok)}.ad-job.done small{color:var(--ok)}.ad-job.stopped>i{background:#777}
+  .ad-bar{display:flex;gap:4px;margin-top:6px}.ad-bar u{width:30px;height:5px;border-radius:3px;background:var(--d-off)}.ad-bar u.on{background:#FF5A1F}
+  .ad-reply{display:flex;gap:10px;align-items:baseline}
+  .ad .ad-btn{flex:none;padding:8px 14px;border-radius:10px;background:var(--d-raise);font-weight:600;font-size:12.5px;box-shadow:0 3px 0 var(--d-edge)}
+  .ad .ad-btn.warn{color:var(--warn)}
+  .ad-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:12px;background:var(--d-sheet)}
+  .ad-row b{display:block}.ad-row small,.ad-hint{color:var(--d-ink2);font-size:12.5px;margin:0}
+  .ad-url{padding:9px 16px;border-radius:999px;background:var(--d-sheet);color:var(--d-ink2)}
+  .ad-web{flex:1!important;display:grid;grid-template-columns:1fr 190px;gap:10px;min-height:0}
+  .ad-page{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;border-radius:12px;background:var(--d-paper)}
+  .ad-page h4{margin:0;font-size:20px}.ad-page p{color:var(--d-ink2);text-align:center}
+  .ad-panel{padding:14px;border-radius:12px;background:var(--d-sheet)}.ad-panel p{color:var(--d-ink2);margin-top:10px;font-size:13px}
+  .ad-site{padding:22px;border-radius:12px;text-align:center}
+  .ad-site b{font-size:22px;letter-spacing:.06em}.ad-site.band{background:linear-gradient(135deg,#3b1d5e,#b93a0c)}
+  .ad-site.band span{display:inline-block;width:90px;height:56px;margin:8px 4px 0;border-radius:8px;background:rgba(255,255,255,.18)}
+  .ad-site.tea{background:#F4ECD8;color:#3b2a14}
+  .ad-ask{display:flex;gap:8px;align-items:center;flex:none;height:46px}
+  .ad-ask input{flex:1;min-width:0;height:42px;padding:0 16px;border:0;border-radius:12px;background:var(--d-sunk);color:var(--d-ink);font:inherit}
+  .ad .ad-ask .ad-key{margin:0}
+  .ad-card{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:var(--d-card)}
+  .ad-card>small{font:500 10px var(--mono);letter-spacing:.12em;color:var(--d-mute)}
+  .ad-crew{display:flex;flex-direction:column;gap:8px}
+  .ad .ad-mate{display:flex;justify-content:space-between;align-items:center;text-align:left}
+  .ad-mate b{display:block;font-size:13px}.ad-mate small{font:400 10px var(--mono);color:var(--d-mute)}
+  .ad-mate u{position:relative;width:32px;height:18px;border-radius:99px;background:var(--d-off);text-decoration:none}
+  .ad-mate u::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--d-paper);transition:translate .2s}
+  .ad .ad-mate[aria-pressed=true] u{background:#FF5A1F}.ad-mate[aria-pressed=true] u::after{translate:14px}
+  .ad .ad-private{display:flex;gap:8px;width:100%;margin-top:auto;font-weight:600}
+  .ad-private span{display:flex}
+  .ad .ad-private[aria-pressed=true]{background:#FF5A1F;color:#151513;box-shadow:0 3px 0 #B93A0C}
+  .ad-phone{display:flex;flex-direction:column;gap:10px;width:min(100%,340px);height:660px;margin:0 auto;padding:16px 14px 14px;border-radius:40px;background:var(--d-paper);box-shadow:0 0 0 7px #0b0b0a,0 0 0 8px var(--line-2),0 40px 80px -34px rgba(0,0,0,.55);font-size:14px;line-height:1.4}
+  .ad-top{display:flex;align-items:center;gap:8px;min-height:36px}
+  .ad-top>span{display:flex;align-items:center;gap:6px;font-weight:700;letter-spacing:.14em;margin-right:auto}.ad-top svg{width:24px;height:24px}
+  .ad-top em{font:500 10px var(--mono);font-style:normal;padding:3px 8px;border-radius:6px;background:var(--d-sheet)}
+  .ad .ad-stop.sm{width:34px;height:34px}
+  .ad-lcd{color:#F4F4F0;flex:none;height:128px;overflow:hidden;padding:12px 16px;border-radius:18px;background:#070807;font-family:var(--mono);text-align:left}
+  .ad-lcd small{display:flex;justify-content:space-between;color:#9A9A93;font-size:10px}
+  .ad-lcd b{display:block;margin:12px 0 4px;font-weight:500;font-size:18px}.ad-lcd p{margin:0;color:#B9B9B3;font-size:12px}
+  .ad-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center}
+  .ad .ad-mic{display:grid;place-items:center;width:150px;height:150px;margin:0 auto;border-radius:50%;background:#FF5A1F;color:#151513;box-shadow:0 7px 0 #B93A0C,0 0 0 26px var(--d-sheet)}
+  .ad .ad-mic:active{transform:translateY(4px);box-shadow:0 3px 0 #B93A0C,0 0 0 26px var(--d-sheet)}
+  .ad-mic svg{width:52px;height:52px}
+  .ad-cap{margin-top:30px;font:400 11px var(--mono);letter-spacing:.14em;color:var(--d-mute)}
+  .ad-chips{display:flex;gap:8px}
+  .ad .ad-chips button{flex:1;padding:12px 6px;border-radius:14px;background:var(--d-sheet);box-shadow:0 4px 0 var(--d-edge);font-size:12px;font-weight:600}
+  .ad-body .ad-tile{text-align:center!important;min-height:66px;align-content:center!important}
+  .ad-pad{flex:1;display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:18px;background:radial-gradient(var(--d-off) 1px,transparent 1.5px) 0 0/22px 22px var(--d-card);touch-action:none;cursor:crosshair;user-select:none}
+  .ad-mini{position:relative;height:150px;border-radius:10px;background:linear-gradient(160deg,#8fa3c4,#c9b7a6);overflow:hidden}
+  .ad-mini span{position:absolute;left:10%;top:18%;width:52%;height:52%;border-radius:6px;background:#F4F4F0;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+  .ad-mini span+span{left:52%;top:40%;width:36%;height:42%;background:#2F2F2C}
+  .ad-mini i{position:absolute;width:12px;height:16px;background:#151513;clip-path:polygon(0 0,100% 65%,55% 68%,30% 100%);filter:drop-shadow(0 0 1px #fff)}
+  .ad-pad small{margin-top:auto;font:400 9px var(--mono);letter-spacing:.08em;color:var(--d-mute)}
+  .ad-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+  .ad .ad-tabs .ad-key{width:100%;height:56px;gap:2px;align-content:center}
+  .ad-tabs .ad-key i{width:18px;height:3px;border-radius:2px;background:var(--d-off)}
+  .ad-tabs .ad-key span{display:flex}.ad-tabs small{font-size:9px;color:var(--d-mute)}
+  .ad .ad-tabs .ad-key.sel i{background:#FF5A1F}
+</style>

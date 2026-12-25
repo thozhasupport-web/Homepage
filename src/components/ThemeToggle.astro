@@ -1,0 +1,28 @@
+---
+// Light unless the visitor picks dark; the choice is kept in this browser.
+---
+<button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" /></svg>
+  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" /></svg>
+</button>
+<script>
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.theme-toggle');
+  const show = (dark: boolean) => {
+    root.dataset.theme = dark ? 'dark' : 'light';
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(dark)));
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#1B1B19' : '#F3F2EF');
+  };
+  show(root.dataset.theme === 'dark');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const dark = root.dataset.theme !== 'dark';
+    show(dark);
+    try { localStorage.setItem('tz-theme', dark ? 'dark' : 'light'); } catch {}
+  }));
+</script>
+<style is:global>
+  .theme-toggle{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line-2);background:none;color:var(--ink);cursor:pointer}
+  .theme-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .theme-toggle .sun,html[data-theme=dark] .theme-toggle .moon{display:none}
+  html[data-theme=dark] .theme-toggle .sun{display:block}
+</style>

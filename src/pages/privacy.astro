@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title="Privacy · THOZHA" description="What leaves your Mac when you use THOZHA.">
+  <main id="main" class="wrap doc">
+    <div class="doc-top"><a href={base}>← THOZHA</a><ThemeToggle /></div>
+    <h1>What leaves your Mac</h1>
+    <p>THOZHA runs on your Mac. It has no account system. What is sent, and to whom, depends on the assistant you choose.</p>
+    <table>
+      <thead><tr><th>When</th><th>What goes</th><th>To whom</th></tr></thead>
+      <tbody>
+          <tr><td>Request with Gemini or OpenAI</td><td>Your request, voice clip, names of open windows and running apps, shared screen pictures, controls and text it reads, non-private memories</td><td>Google or OpenAI</td></tr>
+          <tr><td>Request with Claude, Claude Code or Codex</td><td>The same, but no voice</td><td>Anthropic or OpenAI</td></tr>
+          <tr><td>Ollama</td><td>Nothing</td><td>Stays on your Mac</td></tr>
+          <tr><td>OpenRouter, Groq or your own service</td><td>Requests, window names, shared pictures</td><td>That service</td></tr>
+          <tr><td>Gemini Live</td><td>Your voice and pictures of the front window. On the free tier Google may use them to improve its products</td><td>Google</td></tr>
+          <tr><td>Live on this Mac with Gemini’s model</td><td>Words and on-screen item names</td><td>Google</td></tr>
+          <tr><td>Phone over Wi-Fi or Tailscale</td><td>What you use on the phone, encrypted</td><td>Your phone only</td></tr>
+          <tr><td>Telegram bot chat</td><td>Your messages, replies, and pictures or files you allow</td><td>Telegram</td></tr>
+          <tr><td>Phone app over Telegram</td><td>Sealed messages</td><td>Telegram carries them but cannot read them</td></tr>
+          <tr><td>Web browsing and research</td><td>Normal web requests</td><td>The sites</td></tr>
+          <tr><td>Private mode</td><td>Nothing</td><td></td></tr>
+      </tbody>
+    </table>
+    <p>Keys go only to the service they belong to. Each service handles what it receives under its own privacy policy.</p>
+    <p>A request already spoken to Gemini Live, or recorded for an online assistant, has been sent before the word “privately” is understood. Turn Private mode on first.</p>
+    <p>This website has no analytics or cookies. It is hosted on GitHub Pages, which may log visits. Your browser remembers your light or dark choice, and that the opening animation has played.</p>
+    <p>Questions: <a href="mailto:vijaycoc66@gmail.com">vijaycoc66@gmail.com</a></p>
+  </main>
+</Base>

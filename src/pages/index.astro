@@ -1,29 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
+import Demo from '../components/Demo.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import BetaDialog from '../components/BetaDialog.astro';
 
 const calcKeys = ['AC','±','%','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','='];
 const keyClass = (k: string) =>
   (['÷','×','−','+','='].includes(k) ? 'op' : ['AC','±','%'].includes(k) ? 'fn' : '') + (k === '0' ? ' z' : '');
-const voices = ['Aoede', 'Puck', 'Charon', 'Kore', 'Fenrir'];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const beta = 'mailto:vijaycoc66@gmail.com?subject=THOZHA%20beta';
 ---
 <Base
-  title="Thozha · One request. An entire intelligence at work."
-  description="Thozha is a personal voice assistant. Ask once, and it plans the work, brings in specialist agents, uses your desktop where needed, asks before anything risky, and checks the result."
+  title="THOZHA · A voice assistant for your Mac, in Tamil and English"
+  description="THOZHA does what you ask in your own apps, in English, Tamil or a mix of both, with an Android companion. Now in beta."
 >
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <symbol id="mark" viewBox="0 0 40 40">
         <rect x="4" y="8" width="21.5" height="7.5" rx="3.75" fill="currentColor"/>
         <rect x="11" y="8" width="7.5" height="25" rx="3.75" fill="currentColor"/>
-        <circle cx="32" cy="11.75" r="4.25" fill="var(--dot,#3A47A0)"/>
+        <circle cx="32" cy="11.75" r="4.25" fill="var(--dot,#FF5A1F)"/>
       </symbol>
       <!-- dock icons -->
       <symbol id="i-finder" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#5B8DEF"/><path d="M20 0h11a9 9 0 0 1 9 9v22a9 9 0 0 1-9 9H20z" fill="#E9EEF7"/><path d="M21 0c-3 8-4 14-3 22h3c-1 5 0 11 1 18" fill="none" stroke="#1F2A44" stroke-width="1.4"/><circle cx="12" cy="15" r="1.6" fill="#1F2A44"/><circle cx="28" cy="15" r="1.6" fill="#1F2A44"/><path d="M10 27c6 4 14 4 20 0" fill="none" stroke="#1F2A44" stroke-width="1.6" stroke-linecap="round"/></symbol>
-      <symbol id="i-calc" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#2A2B30"/><rect x="7" y="7" width="26" height="8" rx="2" fill="#4A4C53"/><g fill="#8A8D95"><circle cx="11" cy="22" r="3"/><circle cx="20" cy="22" r="3"/><circle cx="11" cy="30" r="3"/><circle cx="20" cy="30" r="3"/></g><circle cx="29" cy="22" r="3" fill="#4F5DB8"/><circle cx="29" cy="30" r="3" fill="#4F5DB8"/></symbol>
+      <symbol id="i-calc" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#2A2B30"/><rect x="7" y="7" width="26" height="8" rx="2" fill="#4A4C53"/><g fill="#8A8D95"><circle cx="11" cy="22" r="3"/><circle cx="20" cy="22" r="3"/><circle cx="11" cy="30" r="3"/><circle cx="20" cy="30" r="3"/></g><circle cx="29" cy="22" r="3" fill="#FF5A1F"/><circle cx="29" cy="30" r="3" fill="#FF5A1F"/></symbol>
       <symbol id="i-mail" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#3E8EF7"/><rect x="7" y="11" width="26" height="18" rx="3" fill="#fff"/><path d="M8 13l12 9 12-9" fill="none" stroke="#3E8EF7" stroke-width="1.8" stroke-linejoin="round"/></symbol>
       <symbol id="i-notes" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#FBFAF4"/><rect width="40" height="11" rx="9" fill="#F2C94C"/><rect y="6" width="40" height="5" fill="#F2C94C"/><g stroke="#D7D3C4" stroke-width="1.2"><path d="M7 19h26M7 25h26M7 31h18"/></g></symbol>
-      <symbol id="i-tz" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#14161B"/><g transform="translate(2.5 .5)"><rect x="4" y="8" width="21.5" height="7.5" rx="3.75" fill="#F3F2EF"/><rect x="11" y="8" width="7.5" height="25" rx="3.75" fill="#F3F2EF"/><circle cx="32" cy="11.75" r="4.25" fill="#8E9BE0"/></g></symbol>
+      <symbol id="i-tz" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#14161B"/><g transform="translate(2.5 .5)"><rect x="4" y="8" width="21.5" height="7.5" rx="3.75" fill="#F3F2EF"/><rect x="11" y="8" width="7.5" height="25" rx="3.75" fill="#F3F2EF"/><circle cx="32" cy="11.75" r="4.25" fill="#FF5A1F"/></g></symbol>
       <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 6.5A1.5 1.5 0 0 1 3.5 5H9l2 2h9.5A1.5 1.5 0 0 1 22 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5z" fill="#6FA8F5"/></symbol>
       <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6z" fill="#fff" stroke="#C9CAD0"/><path d="M14 2v5h5" fill="#EDEDF0" stroke="#C9CAD0"/><rect x="7.5" y="13" width="9" height="5" rx="1" fill="#D9534F"/></symbol>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 2l15 9-7 1.5L8.5 20z" stroke-width="1.5" stroke-linejoin="round"/></symbol>
@@ -44,8 +48,9 @@ const voices = ['Aoede', 'Puck', 'Charon', 'Kore', 'Fenrir'];
         <li><a href="#teach">Teach</a></li>
         <li><a href="#caps">Capabilities</a></li>
         <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#beta">Beta</a></li>
       </ul></nav>
-      <a class="btn sm" href="#journey">Try the demos</a>
+      <div class="nav-end"><ThemeToggle /><a class="btn sm" href={beta} data-beta>Get the beta</a></div>
     </div>
   </header>
 
@@ -54,25 +59,25 @@ const voices = ['Aoede', 'Puck', 'Charon', 'Kore', 'Fenrir'];
       <div class="hero-deco" aria-hidden="true"><svg viewBox="0 0 200 200" id="deco"><g fill="none" stroke="currentColor" stroke-width=".6"></g></svg></div>
       <div class="wrap">
         <div>
-          <p class="eyebrow mono"><span class="ta" lang="ta">தோழா</span><i></i>Personal voice assistant</p>
-          <h1><span class="line"><span>One request.</span></span><span class="line"><span class="soft">An entire</span></span><span class="line"><span>intelligence at work.</span></span></h1>
-          <p class="lede">Say what you need. Thozha works out the plan, brings in the right model and the right specialists, and checks the result before it tells you it's done.</p>
+          <p class="eyebrow mono"><span class="ta" lang="ta">தோழா</span><i></i>Voice assistant for Mac · Beta</p>
+          <h1><span class="line"><span>One request.</span></span><span class="line"><span class="accent">An entire</span></span><span class="line"><span>intelligence at work.</span></span></h1>
+          <p class="lede">Say it in Tamil, in English, or in both at once. THOZHA does it in your own apps where you can see it, and tells you what really happened.</p>
           <div class="cta">
-            <a class="btn" href="#journey">Follow one request <span class="arr" aria-hidden="true">→</span></a>
-            <a class="btn ghost" href="#privacy">How it handles your data</a>
+            <a class="btn" href={beta} data-beta>Get the beta <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn ghost" href="#journey">See how it works</a>
           </div>
-          <div class="meta mono"><span><b>Kural</b>Voice, on Gemini Live</span><span><b>Thozha Pilot</b>Desktop control</span><span><b>Inai</b>Android approvals</span></div>
+          <div class="meta mono"><span><b>Tamil + English</b>Typed or spoken</span><span><b>Your apps</b>On your Mac</span><span><b>Android</b>Companion app</span></div>
         </div>
         <div class="stage">
-          <div class="app" id="app" role="img" aria-label="Illustrative chat: you ask Thozha to fix a failing test, it routes the job to Codex, plans with three agents and reports back once the suite passes.">
+          <div class="app" id="app" role="img" aria-label="Illustrative chat: you ask THOZHA to fix a failing test, your coding assistant works on it and THOZHA reports back.">
             <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono st"><Logo id="heroMark" state="listening" /><span id="heroState">Listening</span></span></div>
             <div class="chat" id="chat" aria-hidden="true">
               <div class="msg you">Find the failing test in my project, fix it, and tell me when it passes.</div>
-              <div class="route mono">Routed to <em>Codex</em> · plan · 3 agents</div>
-              <div class="msg tz">On it. Keep talking if you like. I'll check the fix before I come back to you.</div>
-              <div class="msg tz">Done. parseDate was off by one at month end. The suite passes again and the verifier re-ran it.</div>
+              <div class="route mono">Coding with <em>Codex</em> · your pick</div>
+              <div class="msg tz">On it. Keep asking for other things if you like.</div>
+              <div class="msg tz">Done. parseDate was off by one at month end. I changed one file.</div>
             </div>
-            <div class="voice" aria-hidden="true"><span class="orb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><div class="wave" data-wave="28"></div><span class="mono">Aoede</span></div>
+            <div class="voice" aria-hidden="true"><span class="orb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><div class="wave" data-wave="28"></div><span class="mono">Live</span></div>
           </div>
           <span class="label-sim mono">Illustrative simulation</span>
         </div>
@@ -92,63 +97,59 @@ const voices = ['Aoede', 'Puck', 'Charon', 'Kore', 'Fenrir'];
 
           <div class="pane" data-step="Voice" role="tabpanel">
             <div class="copy">
-              <span class="mono">01 · Kural <span class="ta" lang="ta">குரல்</span> · voice</span>
-              <h3>Talk the way you'd talk to a friend.</h3>
-              <p>Kural is Thozha's voice. It runs on Gemini Live. You don't need wake words between sentences, and you can cut in whenever you like. Thozha stops mid-sentence and listens.</p>
-              <div class="ctl"><button class="btn sm" id="vPlay">Play conversation</button><button class="btn sm ghost" id="vCut" disabled>Interrupt</button></div>
-              <p class="vnote" style="margin-top:16px">Voice</p>
-              <div class="chipbar" id="voices" role="group" aria-label="Choose a voice">
-                {voices.map((v, i) => <button class="chip" aria-pressed={i === 0 ? 'true' : 'false'}>{v}</button>)}
-              </div>
+              <span class="mono">01 · Voice</span>
+              <h3>Talk the way you talk.</h3>
+              <p>Turn Live on and speak. No wake word between commands. “Open Notes”, “volume up”, or in Tamil. Say “stop” or “niruthu” and it stops.</p>
+              <div class="ctl"><button class="btn sm" id="vPlay">Play example</button><button class="btn sm ghost" id="vCut" disabled>Say stop</button></div>
               <span class="sim mono">Illustrative simulation · no audio</span>
             </div>
             <div class="viz">
               <div class="vz-voice">
                 <div class="vtrans" id="vTrans" aria-live="polite"></div>
                 <div>
-                  <div class="vwho mono"><span class="st"><Logo id="vMark" /><span id="vWho">Idle</span></span><b id="vName">Aoede</b></div>
+                  <div class="vwho mono"><span class="st"><Logo id="vMark" /><span id="vWho">Idle</span></span><b>Live</b></div>
                   <div class="wave vwave" data-wave="40" id="vWave"></div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="pane" data-step="Routing" role="tabpanel">
+          <div class="pane" data-step="Assistants" role="tabpanel">
             <div class="copy">
-              <span class="mono">02 · Model routing</span>
-              <h3>The right model for each job.</h3>
-              <p>Quick back-and-forth stays on Gemini Live. Code and long reasoning go to GPT and Codex. Pick a request and watch where it goes.</p>
+              <span class="mono">02 · Your assistant</span>
+              <h3>Bring the AI you already use.</h3>
+              <p>You choose who answers and who writes code: Gemini, Claude, OpenAI, Claude Code, Codex, or a model on your Mac with Ollama. If one hits its limit, the next in your list carries on.</p>
               <p id="rtWhy" class="vnote" style="margin-top:12px" aria-live="polite"></p>
               <span class="sim mono">Interactive mock</span>
             </div>
             <div class="viz rt">
               <svg viewBox="0 0 360 220" id="rt" aria-hidden="true">
                 <path class="wire" id="w0" d="M74 110 C140 110 150 50 220 50"/><path class="wire" id="w1" d="M74 110 H220"/><path class="wire" id="w2" d="M74 110 C140 110 150 170 220 170"/>
-                <g class="node hot"><rect x="10" y="88" width="64" height="44" rx="10"/><text x="21" y="108">Request</text><text class="sub" x="21" y="122">intent</text></g>
-                <g class="node" data-n="0"><rect x="220" y="28" width="128" height="44" rx="10"/><text x="232" y="48">Gemini Live</text><text class="sub" x="232" y="62">voice · realtime</text></g>
-                <g class="node" data-n="1"><rect x="220" y="88" width="128" height="44" rx="10"/><text x="232" y="108">GPT / Codex</text><text class="sub" x="232" y="122">code · reasoning</text></g>
-                <g class="node" data-n="2"><rect x="220" y="148" width="128" height="44" rx="10"/><text x="232" y="168">Local model</text><text class="sub" x="232" y="182">on-device</text></g>
+                <g class="node hot"><rect x="10" y="88" width="64" height="44" rx="10"/><text x="21" y="108">Request</text><text class="sub" x="21" y="122">yours</text></g>
+                <g class="node" data-n="0"><rect x="220" y="28" width="128" height="44" rx="10"/><text x="232" y="48">Chat</text><text class="sub" x="232" y="62">your pick</text></g>
+                <g class="node" data-n="1"><rect x="220" y="88" width="128" height="44" rx="10"/><text x="232" y="108">Coding</text><text class="sub" x="232" y="122">Codex · Claude Code</text></g>
+                <g class="node" data-n="2"><rect x="220" y="148" width="128" height="44" rx="10"/><text x="232" y="168">Ollama</text><text class="sub" x="232" y="182">stays on your Mac</text></g>
                 <circle class="pulse" r="4" id="rtDot"><animateMotion dur="1.4s" repeatCount="indefinite" id="rtMotion"><mpath href="#w1"/></animateMotion></circle>
               </svg>
               <div class="chipbar" id="rtc" role="group" aria-label="Pick a request">
-                <button class="chip" aria-pressed="false" data-k="0">"What's on my calendar?"</button>
+                <button class="chip" aria-pressed="false" data-k="0">Everyday question</button>
                 <button class="chip" aria-pressed="true" data-k="1">"Fix this failing test"</button>
-                <button class="chip" aria-pressed="false" data-k="2">"Summarise this offline"</button>
+                <button class="chip" aria-pressed="false" data-k="2">Local model picked</button>
               </div>
             </div>
           </div>
 
-          <div class="pane" data-step="Agents" role="tabpanel">
+          <div class="pane" data-step="Together" role="tabpanel">
             <div class="copy">
-              <span class="mono">03 · Crew · specialist agents</span>
-              <h3>A plan first, then a small team.</h3>
-              <p>Bigger jobs get broken into steps and handed to Crew, Thozha's specialist agents. They work in the background, so the conversation never has to wait. You can steer the work or cancel it.</p>
-              <div class="ctl"><button class="btn sm" id="aStart">Start the job</button><button class="btn sm ghost" id="aSteer" disabled>Steer</button><button class="btn sm ghost" id="aCancel" disabled>Cancel</button></div>
+              <span class="mono">03 · Several at once</span>
+              <h3>Don't wait in a queue.</h3>
+              <p>Ask for the next thing while the first is still running. Each request shows its own progress, and Stop ends them all.</p>
+              <div class="ctl"><button class="btn sm" id="aStart">Start three requests</button><button class="btn sm ghost" id="aSteer" disabled>Add a detail</button><button class="btn sm ghost" id="aCancel" disabled>Stop all</button></div>
               <span class="sim mono">Illustrative simulation</span>
             </div>
             <div class="viz">
               <div class="vz-agents">
-                <div class="vwho mono"><span class="st"><Logo id="aMark" /><span id="aState">Crew idle</span></span></div>
+                <div class="vwho mono"><span class="st"><Logo id="aMark" /><span id="aState">Idle</span></span></div>
                 <div id="lanes"></div>
                 <div class="side" id="aSide" aria-live="polite"></div>
               </div>
@@ -157,9 +158,9 @@ const voices = ['Aoede', 'Puck', 'Charon', 'Kore', 'Fenrir'];
 
           <div class="pane" data-step="Desktop" role="tabpanel">
             <div class="copy">
-              <span class="mono">04 · Thozha Pilot · desktop control</span>
+              <span class="mono">04 · Your desktop</span>
               <h3>It uses your desktop where you can see it.</h3>
-              <p>Thozha Pilot drives your Mac. Nizhal <span class="ta" lang="ta">நிழல்</span>, its visible ghost cursor, shows every move, and Vizhi <span class="ta" lang="ta">விழி</span> reads the screen to check the answer before Thozha says it out loud.</p>
+              <p>THOZHA presses buttons and types with its own pointer, then reads the result back from the app. A press that changed nothing is not called done.</p>
               <p class="vnote" style="margin-top:12px" id="dAsk">Ask: "What's 128 times 7?"</p>
               <div class="ctl"><button class="btn sm" id="dRun">Run it</button><button class="btn sm ghost" id="dNew">Another sum</button></div>
               <span class="sim mono">Illustrative simulation</span>
@@ -172,8 +173,8 @@ const voices = ['Aoede', 'Puck', 'Charon', 'Kore', 'Fenrir'];
                 <div class="scr" id="scr" aria-live="polite">0</div>
                 <div class="keys" id="keys" aria-hidden="true">{calcKeys.map(k => <span class={keyClass(k)} data-k={k}>{k}</span>)}</div>
               </div>
-              <div class="win tzwin" aria-label="Thozha action log">
-                <header><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>Thozha Pilot · actions</header>
+              <div class="win tzwin" aria-label="THOZHA action log">
+                <header><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>THOZHA · actions</header>
                 <ol class="alog" id="alog"></ol>
               </div>
               <div class="dock" aria-hidden="true">
@@ -183,58 +184,54 @@ const voices = ['Aoede', 'Puck', 'Charon', 'Kore', 'Fenrir'];
                 <span class="ico"><svg><use href="#i-notes"/></svg></span>
                 <span class="ico open"><svg><use href="#i-tz"/></svg></span>
               </div>
-              <div class="gcur" id="ghost" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#arrow" fill="#fff" stroke="#3A47A0"/></svg><span class="tag">Nizhal</span></div>
+              <div class="gcur" id="ghost" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#arrow" fill="#fff" stroke="#FF5A1F"/></svg><span class="tag">THOZHA</span></div>
             </div>
           </div>
 
-          <div class="pane" data-step="Approval" role="tabpanel">
+          <div class="pane" data-step="Countdown" role="tabpanel">
             <div class="copy">
-              <span class="mono">05 · Inai <span class="ta" lang="ta">இணை</span> · Android companion</span>
-              <h3>Nothing risky happens without your yes.</h3>
-              <p>Inai connects Thozha to your Android phone. When an action could change something that matters, it waits for you. Approve it, reject it, or stop everything from your pocket.</p>
-              <span class="sim mono">Interactive mock · try the buttons</span>
+              <span class="mono">05 · Before send or delete</span>
+              <h3>Five seconds to say no.</h3>
+              <p>Before something is sent or deleted, a countdown shows with Cancel, on your Mac and your paired phone. If you do nothing, it goes ahead. It is a pause, not a permission question.</p>
+              <span class="sim mono">Interactive mock · try Cancel</span>
             </div>
             <div class="viz vz-phone">
               <div class="phone">
                 <div class="s">
                   <div class="sb" aria-hidden="true"><span>9:41</span><span>5G ▮▮▮</span></div>
-                  <div class="notif"><svg aria-hidden="true"><use href="#i-tz"/></svg><span><b>Thozha Inai</b> · 1 request waiting</span></div>
+                  <div class="notif"><svg aria-hidden="true"><use href="#i-tz"/></svg><span><b>THOZHA</b> · from your Mac</span></div>
                   <div class="card" id="apcard">
-                    <span class="mono" style="color:var(--indigo)">Needs your approval</span>
-                    <b>Push the parseDate fix to "main"?</b>
-                    <span class="meta2">Coder agent · 2 files · tests passing</span>
-                    <div class="acts">
-                      <button class="yes" data-a="ok" data-t="Approved. Pushing now.">Approve</button>
-                      <button data-a="no" data-t="Rejected. Nothing was changed.">Reject</button>
-                      <button class="stop" data-a="no" data-t="Cancelled. All 3 tasks stopped.">Cancel all tasks</button>
-                    </div>
+                    <span class="mono" style="color:var(--indigo)">Sending in <b id="apcount" style="display:inline">5</b></span>
+                    <b>Message to Priya</b>
+                    <span class="meta2">“Running ten minutes late”</span>
+                    <div class="acts"><button class="stop">Cancel</button></div>
                   </div>
-                  <div class="status" id="apstatus" aria-live="polite">Waiting for you</div>
+                  <div class="status" id="apstatus" aria-live="polite"></div>
                 </div>
               </div>
-              <button class="btn sm ghost" id="apReset">New request</button>
+              <button class="btn sm ghost" id="apReset">Run again</button>
             </div>
           </div>
 
-          <div class="pane" data-step="Verify" role="tabpanel">
+          <div class="pane" data-step="Check" role="tabpanel">
             <div class="copy">
-              <span class="mono">06 · Verification and delivery</span>
+              <span class="mono">06 · Read back</span>
               <h3>Checked, not just claimed.</h3>
-              <p>A separate verifier re-runs the work. If something isn't covered, the report says so, and you get a short honest summary rather than a cheerful guess.</p>
+              <p>After changing something, THOZHA reads the app again. If it cannot confirm the result, it says so.</p>
               <div class="ctl"><button class="btn sm" id="tRun">Replay the check</button></div>
               <span class="sim mono">Illustrative simulation</span>
             </div>
             <div class="viz">
               <div class="vz-verify">
                 <div class="term" id="term" aria-live="polite">
-                  <div>$ npm test</div>
-                  <div class="f">✗ parseDate › handles month end</div>
-                  <div>coder: fix off-by-one in parseDate.ts</div>
-                  <div>verifier: re-running the full suite…</div>
-                  <div class="p">✓ 48 passed · 0 failed</div>
-                  <div class="v">verdict: pass with gaps · no end-to-end tests</div>
+                  <div>you: rename the note to “Friday plan”</div>
+                  <div>open Notes</div>
+                  <div>type the new title</div>
+                  <div>read the window again…</div>
+                  <div class="p">✓ title shows “Friday plan”</div>
+                  <div class="v">done, confirmed on screen</div>
                 </div>
-                <div class="deliver wait" id="deliver"><span class="badge" aria-hidden="true"><Logo id="vfMark" /></span><div><b>Fixed and checked.</b> The month-end bug is gone and all 48 tests pass. There are no end-to-end tests, so I couldn't check the UI.<small>Delivered by voice and in chat</small></div></div>
+                <div class="deliver wait" id="deliver"><span class="badge" aria-hidden="true"><Logo id="vfMark" /></span><div><b>Renamed.</b> The note is now called Friday plan.<small>Shown in THOZHA</small></div></div>
               </div>
             </div>
           </div>
@@ -244,8 +241,8 @@ const voices = ['Aoede', 'Puck', 'Charon', 'Kore', 'Fenrir'];
 
     <section class="teach wrap" id="teach">
       <div class="head">
-        <div><span class="kicker mono" data-r>07 · Teach · workflow learning</span><h2 data-r>Show it once. Review it. Then decide.</h2></div>
-        <p data-r>Teach watches a short session you agree to, turns what you did into plain steps you can edit, and saves them as a disabled draft. Nothing runs until you switch it on.</p>
+        <div><span class="kicker mono" data-r>07 · Teach</span><h2 data-r>Do it once. THOZHA keeps the steps.</h2></div>
+        <p data-r>Say “watch me”, do the task, say “stop watching”, then “remember this as …”. You can edit the steps, and run them by name or on a schedule.</p>
       </div>
       <div class="teach-grid">
         <div class="tdesk" id="tdesk" aria-hidden="true">
@@ -286,14 +283,10 @@ const voices = ['Aoede', 'Puck', 'Charon', 'Kore', 'Fenrir'];
           <div class="tsteps" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
 
           <div class="tphase on" data-p="0">
-            <span class="mono" style="color:var(--indigo)">Step 1 of 4 · Consent</span>
-            <h3>Let Thozha watch one session</h3>
-            <p>It only observes while the red light is on, and only for the time you choose. Here you'll play the part of someone filing an invoice from Mail.</p>
-            <label class="consent"><input type="checkbox" id="tConsent" /> I agree to Thozha observing this session.</label>
-            <label class="field">Session length
-              <select id="tLen"><option>30 s</option><option selected>60 s</option><option>5 min</option><option>10 min</option></select>
-            </label>
-            <div class="tactions"><button class="btn" id="tStart" disabled>Start teaching</button></div>
+            <span class="mono" style="color:var(--indigo)">Step 1 of 4 · Start</span>
+            <h3>Say “watch me”</h3>
+            <p>A red panel stays on screen while it watches. Password fields and password managers are not recorded. Here you file an invoice from Mail.</p>
+            <div class="tactions"><button class="btn" id="tStart">Watch me</button></div>
           </div>
 
           <div class="tphase" data-p="1">
@@ -301,25 +294,25 @@ const voices = ['Aoede', 'Puck', 'Charon', 'Kore', 'Fenrir'];
             <h3>Watching what you do</h3>
             <p>Each action is captured as you go.</p>
             <ol class="events" id="tEvents" aria-live="polite"></ol>
-            <div class="tactions"><button class="btn ghost sm" id="tStop">Stop early</button></div>
+            <div class="tactions"><button class="btn ghost sm" id="tStop">Stop watching</button></div>
           </div>
 
           <div class="tphase" data-p="2">
             <span class="mono" style="color:var(--indigo)">Step 3 of 4 · Review</span>
             <h3>Here's what it learned</h3>
-            <p>Edit the wording, reorder or remove steps. This is what would run later.</p>
+            <p>Edit the wording, reorder or remove steps. This is what will run later.</p>
             <ol class="wf" id="tWf"></ol>
-            <div class="tactions"><button class="btn" id="tSave">Save as draft</button><button class="btn ghost sm" id="tAdd">Add step</button></div>
+            <div class="tactions"><button class="btn" id="tSave">Remember this</button><button class="btn ghost sm" id="tAdd">Add step</button></div>
           </div>
 
           <div class="tphase" data-p="3">
             <span class="mono" style="color:var(--indigo)">Step 4 of 4 · Saved</span>
-            <h3>Saved. Switched off.</h3>
+            <h3>Saved. Run it by name.</h3>
             <div class="draft">
-              <div class="row"><b id="tName">File billing invoices</b><span class="toggle" role="img" aria-label="Disabled"></span></div>
-              <div class="row"><span class="tag">Draft · disabled</span><span class="vnote" id="tCount">4 steps</span></div>
+              <div class="row"><b>“Run file billing invoices”</b></div>
+              <div class="row"><span class="tag">Routine</span><span class="vnote" id="tCount">4 steps</span></div>
             </div>
-            <p>It won't run until you review it again and turn it on yourself.</p>
+            <p>Sending or deleting still counts down first. A schedule runs only while THOZHA is open.</p>
             <div class="tactions"><button class="btn sm" id="tReplay">Replay preview</button><button class="btn ghost sm" id="tReset">Start over</button></div>
           </div>
           <span class="sim mono" style="margin-top:0">Interactive mock · nothing is recorded</span>
@@ -329,26 +322,30 @@ const voices = ['Aoede', 'Puck', 'Charon', 'Kore', 'Fenrir'];
 
     <div class="seam" data-seam aria-hidden="true"><svg viewBox="0 0 520 40"><path d="M0 20 H230 C240 20 244 8 260 8 C276 8 280 32 260 32 C240 32 244 20 260 20 H520"/><circle cx="260" cy="20" r="2"/></svg></div>
 
+    <Demo />
+
     <section class="caps wrap" id="caps">
       <div class="head">
-        <h2 data-r>The small things that make it useful.</h2>
-        <p data-r>Every name below is a part of Thozha that exists today. We left out anything still on the roadmap.</p>
+        <h2 data-r>What's in the beta.</h2>
+        <p data-r>All of this is built. Much of it is new and still being tried on real Macs and phones.</p>
       </div>
       <div class="capgrid">
         {[
-          ['Thozha Pilot', '', 'Computer control', 'Points, clicks and types on your Mac, one visible step at a time.'],
-          ['Nizhal', 'நிழல்', 'Ghost cursor', 'The shadow cursor Pilot moves. You always see it, and you can stop it.'],
-          ['Kural', 'குரல்', 'Voice conversation', 'Natural, interruptible speech in five voices: Aoede, Puck, Charon, Kore and Fenrir.'],
-          ['Vizhi', 'விழி', 'Screen understanding', 'Reads what is on screen so Thozha can check its own work.'],
-          ['Crew', '', 'Specialist agents', 'Planner, researcher, coder and verifier, working in the background while you keep talking.'],
-          ['Teach', '', 'Workflow learning', 'Learns a workflow from one demonstration and saves it switched off.'],
-          ['Inai', 'இணை', 'Android companion', 'Approvals, rejections and progress on your phone, wherever you are.'],
-        ].map(([n, ta, k, p]) => (
-          <div class="cap" data-r>
-            <span class="mono">{k}</span>
-            <h4>{n}{ta ? <span class="ta" lang="ta">{ta}</span> : null}</h4>
-            <p>{p}</p>
-          </div>
+          ['Tamil and English', 'Typed or spoken, including Tamil written in English letters.', 'Language'],
+          ['Works your apps', 'Opens, presses and types, then reads the result back.', 'Mac'],
+          ['Builds things', 'Ask for a small website or game. Your coding assistant writes it in the background and you see it in the preview.', 'Code'],
+          ['Browser', 'Its own window. Ask it to search, open a result or fill in a form.', 'Web'],
+          ['Phone companion', 'Talk, type, send files, and see or control your Mac from Android.', 'Android'],
+          ['Away from home', 'Reach your Mac over Tailscale or Telegram.', 'Remote'],
+          ['Hand control', 'Point and click with hand gestures in front of the camera.', 'Camera'],
+          ['Dictation', 'Speak into whatever box you are typing in.', 'Writing'],
+          ['Selected text', 'Make it polite, fix it, translate it. Plus clipboard history.', 'Writing'],
+          ['Reminders and brief', 'Timers, reminders and a short morning summary.', 'Daily'],
+          ['Routines and memory', 'Teach it steps once. Tell it things to remember.', 'Daily'],
+          ['Logic Pro', 'Transport, tracks, levels, effects and questions about your song.', 'Music'],
+          ['DaVinci Resolve', 'Cut, warm up, caption and export.', 'Video'],
+        ].map(([n, p, k]) => (
+          <div class="cap" data-r><span class="mono">{k}</span><h4>{n}</h4><p>{p}</p></div>
         ))}
       </div>
     </section>
@@ -357,31 +354,40 @@ const voices = ['Aoede', 'Puck', 'Charon', 'Kore', 'Fenrir'];
       <div class="wrap">
         <div class="head">
           <div><span class="kicker mono" data-r>Privacy and control</span><h2 data-r>Your desk. Your data. Your call.</h2></div>
-          <p data-r>Thozha asks before it acts and keeps your information where it belongs.</p>
+          <p data-r>THOZHA runs on your Mac. The assistant you pick gets what it needs to answer, and you can turn that off.</p>
         </div>
         <div class="ledger">
-          <div data-r><span class="mono">01</span><b>Approval gates</b><p>Risky actions pause for a clear yes, on your desktop or your phone.</p></div>
-          <div data-r><span class="mono">02</span><b>Local when you want it</b><p>Send private work to a model on your own machine so it never leaves.</p></div>
-          <div data-r><span class="mono">03</span><b>Always interruptible</b><p>Reject, cancel or take over at any step. Teach only watches with consent.</p></div>
+          <div data-r><span class="mono">01</span><b>Private mode</b><p>No online assistant or web search. Apps and commands still work.</p></div>
+          <div data-r><span class="mono">02</span><b>Countdown</b><p>Five seconds to cancel before something is sent or deleted.</p></div>
+          <div data-r><span class="mono">03</span><b>Stop, any time</b><p>Stop ends everything it is doing, from the Mac or your phone.</p></div>
         </div>
+        <div class="cta" style="margin-top:var(--s6)"><a class="btn ghost on-night" href={`${base}privacy/`}>Exactly what leaves your Mac <span class="arr" aria-hidden="true">→</span></a></div>
       </div>
     </section>
 
-    <section class="end wrap">
+    <section class="end wrap" id="beta">
       <div class="end-grid">
         <h2 data-r>A friend at your desk who actually gets things done.</h2>
         <div data-r>
-          <p>Thozha is built by a small independent team. If you'd like to follow along or try it early, start with the demos above.</p>
-          <div class="cta"><a class="btn" href="#journey">Walk through a request <span class="arr" aria-hidden="true">→</span></a><a class="btn ghost" href="#teach">Try Teach</a></div>
+          <p>THOZHA is in beta with a small group. Send a message and I'll share it with you.</p>
+          <div class="cta"><a class="btn" href={beta} data-beta>Message me to join the beta <span class="arr" aria-hidden="true">→</span></a></div>
+          <p class="vnote" style="margin-top:12px">vijaycoc66@gmail.com</p>
         </div>
       </div>
+      <dl class="needs" data-r>
+        <div><dt class="mono">Mac</dt><dd>macOS 14 or later.</dd></div>
+        <div><dt class="mono">Phone, optional</dt><dd>Android 10 or later, 64-bit ARM.</dd></div>
+        <div><dt class="mono">AI</dt><dd>Your own account or API key, or a model on your Mac with Ollama.</dd></div>
+        <div><dt class="mono">Installing</dt><dd>The beta is not notarized by Apple yet, so macOS warns you. Allow it under System Settings, Privacy &amp; Security.</dd></div>
+      </dl>
       <footer class="sig" data-sig>
         <span class="sig-brand"><svg class="sig-mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg><span class="ta" lang="ta">தோழா</span> &nbsp;·&nbsp; Thozha means friend</span>
         <svg viewBox="0 0 120 36" aria-hidden="true"><path d="M2 18 H34 C42 18 44 6 52 6 C60 6 60 30 68 30 C76 30 78 6 86 6 C94 6 96 18 104 18 H118"/></svg>
-        <span class="mono">Every demo here is a simulation</span>
+        <span class="mono">The demos are simulations · <a href={`${base}privacy/`}>Privacy</a></span>
       </footer>
     </section>
   </main>
 
   <script>import '../scripts/site.ts';</script>
+  <BetaDialog />
 </Base>
